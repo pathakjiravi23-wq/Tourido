@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#16169c",
+                        "forest-green": "#1a3c34",
+                        "mist-teal": "#4a7c7c",
+                        "earthy-brown": "#5d4037",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111121",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .scrapbook-texture {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#d1d5db 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+
+        .tape-effect {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+            transform: rotate(-3deg);
+        }
+    </style>
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body class="bg-background-light font-display text-slate-900">
+    <div
+        class="relative flex h-auto min-h-screen w-full flex-col bg-background-light group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Top Navigation -->
+            <div id="navbar"></div>
+            <script src="./js/main.js"></script>
+            <main class="flex-1 max-w-5xl mx-auto w-full px-4 md:px-6 py-8">
+                <!-- Hero Section: Living Root Bridges -->
+                <section class="relative mb-16 group">
+                    <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10">
+                        </div>
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="Majestic double decker living root bridge in Meghalaya forest"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaXXatbN3t2RuFB8d3vVTiIzJ6nzVizBuWkyrATowxpomgj4-WNqjQ-pcSweOyDbk_cqOqMhSRXah6NVWbVEFioJP_aRTs5irQzDgX-GhklJAdA1jgpMIK-SJqqYAMWl9cX--hoYN2GRX2n6mUgKWrVbbEXjklens79QkoFyhebtUpOpaQfw7-k3cfCFfhrKMVF7RtE_K3O20gHy2bTcBodB82jdIoDZicf3GH3Ncsiu7bJvXWH40_DmsWYvJnrgz1Lew4kuqbu-I" />
+                        <div class="absolute bottom-0 left-0 p-8 z-20 text-white">
+                            <span
+                                class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">The
+                                Grand Tour</span>
+                            <h1 class="text-4xl md:text-6xl font-serif font-bold mb-2">The Seven Sisters Odyssey</h1>
+                            <p class="text-lg text-slate-200 max-w-2xl font-light italic">A journey through India's
+                                pristine frontier, where the clouds dance with the earth.</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- Chapter I: Meghalaya -->
+                <section class="mb-20">
+                    <div class="flex flex-col md:flex-row gap-8 items-center mb-10">
+                        <div class="flex-1">
+                            <h2 class="text-forest-green text-3xl font-serif font-bold italic mb-2">Chapter I: The Cloud
+                                Abode</h2>
+                            <p class="text-slate-600 text-lg leading-relaxed mb-6">Meghalaya's mystical waterfalls and
+                                ancient caves are carved by the heaviest rains on Earth. In Cherrapunji, time feels as
+                                fluid as the mist.</p>
+                            <div class="flex gap-4">
+                                <div class="p-4 bg-white border border-slate-100 rounded-lg shadow-sm">
+                                    <span class="text-mist-teal font-bold block">1,143 cm</span>
+                                    <span class="text-xs text-slate-500 uppercase">Annual Rainfall</span>
+                                </div>
+                                <div class="p-4 bg-white border border-slate-100 rounded-lg shadow-sm">
+                                    <span class="text-mist-teal font-bold block">1,484 m</span>
+                                    <span class="text-xs text-slate-500 uppercase">Shillong Peak</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-[400px] grid grid-cols-2 gap-4">
+                            <div class="relative aspect-square rotate-[-2deg] p-2 bg-white shadow-lg">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="Nohkalikai Falls plunging into blue pool"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrz9ORxYGZieZB-9ga503dJzayenpIK4z6phuuuGMr30hyrBooQ7N3qUs4NtoeGHctCBByAXuj53y41gMWg9gTWB5WAbk5yPLl_w1AwD1kjl1dMqWJfD_fea8HHtfs3zkpm_3m2YkdIHqsGSZmMseTAl1kfDPSnCFcsmkBW_k4A2iFyvo36OtMWPkSbGG164h4dDaLUFCdfEfdDHU-JMLlaLrs_mZmi_VxVjA8XxT6ydSfqgR4lRNEwUOxbcv7bSTsHDsm01ijrVs" />
+                                <div class="absolute top-0 right-0 w-12 h-6 tape-effect"></div>
+                            </div>
+                            <div class="relative aspect-square rotate-[3deg] p-2 bg-white shadow-lg translate-y-8">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="Dark mysterious limestone cave interior"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjdzEJEV2Xs8PguloqXHcml3jNyjLM3GzT2AURIbmubgA7jmlYCTSkk9i3oSgM26gvHjX49s0_KLqzKljKtNYpbHjXDPes00MGo0eSj7YIvXm1-Y1BXRZLRA_N_LNOP0FXwTdAwf0fTj0yzxpH6kEs9LmdjvHry5A8xniQjxU8TJTkK1M64DM9KUizxFHaIOSERP7rJojTJUMdMb0LMx0oJML6nbEM6xQ_ALRQVAvAj4wbgm3_DpmdhPg9u5wuEk63jJQy9eB3x0Q" />
+                                <div class="absolute top-0 left-0 w-12 h-6 tape-effect"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Chapter II: Arunachal Pradesh -->
+                <section class="mb-20 bg-forest-green rounded-xl p-8 md:p-12 text-white relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-64 h-64 bg-mist-teal/20 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2">
+                    </div>
+                    <div class="relative z-10 flex flex-col md:flex-row-reverse gap-10 items-center">
+                        <div class="flex-1">
+                            <h2 class="text-3xl font-serif font-bold italic mb-4">Chapter II: The Land of the Rising Sun
+                            </h2>
+                            <p class="text-slate-300 text-lg leading-relaxed mb-6">Arunachal Pradesh greets the first
+                                rays of light in India. High in the Himalayas, the Tawang Monastery stands as a sentinel
+                                of peace against the rugged peaks.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-mist-teal">wb_twilight</span>
+                                    <span>Morning chants at 10,000 feet</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-mist-teal">landscape</span>
+                                    <span>Crossing the snowy Sela Pass</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full md:w-[450px]">
+                            <img class="rounded-lg shadow-2xl border-4 border-white/10"
+                                data-alt="Golden Tawang Monastery against snow peaks"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtrpm0EuSiOPAptfRx-5X-bzUXiJyMEHXwUohA1_ytAGtTbWvl_EgvzDWo4fUz6IaAUGqLdYhafSrf_uCrV1M102kox0fzr68wZ2R_LA0OMN9iGsE8dq9cOjVwsoCuj1I5Y_lMmindQB2EJJQolcGHjFokIbYS4Cyh6Eyz_nlfc4HjLzzt40blDJogr2GQh5X8mPqK3kU4-5jU2fm7prc43OC7TSlHNGgfzIviqlcdqevPowWb-Xyq44qzJtY9EjMLJgf3A8KvgRg" />
+                        </div>
+                    </div>
+                </section>
+                <!-- Chapter III: Nagaland / Manipur -->
+                <section class="mb-20">
+                    <h2 class="text-forest-green text-3xl font-serif font-bold italic mb-8 text-center">Chapter III: The
+                        Jewel of India</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="group relative overflow-hidden rounded-xl bg-white shadow-md">
+                            <div class="aspect-[4/5] overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Vibrant Hornbill Festival traditional dancers"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuALgtmJVd-lXH5GRr4vsZsIifjqWLIIZBVAhQwfduoxdGP5aBfv9GtFGJIFx_2djEV6G3tQ49YESAlWjl6-m2CaIRGTcvNd0JqubVV3hDN1lakkufZ0K6qJza-TgWFOEKmqR8hrn9vp1FiBYUtEDIo5MVMFkN1fszA9Bs-_uNQ1WMLF9xCmTpZWfxY_EwR1WDeszqP2guQAw-OjSdBTDsObTFQasbLPfh3uyXw7rzq5jWaK_dh_uhwWguvwmF5dXiVGTtZyM193Oko" />
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg mb-1">Hornbill Rhythms</h3>
+                                <p class="text-sm text-slate-500">The spirit of Nagaland's 16 tribes in one grand
+                                    festival.</p>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-xl bg-white shadow-md translate-y-4">
+                            <div class="aspect-[4/5] overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Floating islands of Loktak Lake Manipur"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFgPRSLPHmMivq8CFy3qQ7VtMDw9H8qXrXXyUl40YVVfOrxDlDFxvF9ofMWkaTR64EScmTURKFPX7jyYEVjrXoMXHiegdzW_N0xA_bXWn6ZZF4IOmup_88IouKfw9o819_bxEO_y_NyjWmA3lD7N4cmd-lDPhTM2CWqU1qtyezpSaDSs6HlLtxe2jlAYjAceyYTOYsR-BfTWTite4ZoqVY5VKL8DTDUr41sWtR_G8FYw5rfPhtHta9z79cF9srSGy6Sp3eqq1XjpU" />
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg mb-1">Loktak Serenity</h3>
+                                <p class="text-sm text-slate-500">The world's only floating national park on ancient
+                                    waters.</p>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-xl bg-white shadow-md">
+                            <div class="aspect-[4/5] overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Rhino in tall grass of Kaziranga Assam"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhEyOJo-iMN3QZ8VejTUBy3d_so4Snt-0illhCsoSowgAHMBYeJTlz11-oHKWrBtpYhVwQFDVnrguil5ipgCqJx9h2IxxMZF9RCr-qsiqSE_2n487qe0VXFre8rareDdyMh8aueeQXHLOnT4Lbr5AEi3AvYJ1fN1WXFU1ceU6WI6LEutyeUKgyL_Mv25A4wpQvtYAwB0TyeF45FKXaQGYAU_6ZJ-5tTcgjpXTNPiYMnRklbyDUif0ROjlkAwMm43SST_Akqksfifc" />
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg mb-1">Assam's Giant</h3>
+                                <p class="text-sm text-slate-500">The majestic one-horned rhinoceros in its natural
+                                    habitat.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Spiritual & Nature Log (Itinerary) -->
+                <section class="mb-20 scrapbook-texture p-8 md:p-12 rounded-2xl border border-slate-200 shadow-xl">
+                    <div class="max-w-3xl mx-auto">
+                        <div class="text-center mb-12">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-4">route</span>
+                            <h2 class="text-3xl font-serif font-bold italic text-slate-800">Spiritual &amp; Nature Log
+                            </h2>
+                            <p class="text-slate-500 italic">A 10-day pilgrimage into the wild heart of the North East
+                            </p>
+                        </div>
+                        <div class="space-y-8 relative">
+                            <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-dashed bg-slate-200"></div>
+                            <div class="relative pl-12">
+                                <div
+                                    class="absolute left-3 top-2 size-2.5 rounded-full bg-primary ring-4 ring-primary/20">
+                                </div>
+                                <div class="bg-white p-5 rounded-lg border border-slate-100 shadow-sm">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-bold text-forest-green">Day 1-2: The Gateway</h4>
+                                        <span class="text-xs font-bold px-2 py-1 bg-slate-100 rounded">GUWAHATI</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600">Kamakhya Temple blessing and Brahmaputra sunset
+                                        cruise.</p>
+                                </div>
+                            </div>
+                            <div class="relative pl-12">
+                                <div
+                                    class="absolute left-3 top-2 size-2.5 rounded-full bg-primary ring-4 ring-primary/20">
+                                </div>
+                                <div class="bg-white p-5 rounded-lg border border-slate-100 shadow-sm">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-bold text-forest-green">Day 3-5: Clouds &amp; Bridges</h4>
+                                        <span class="text-xs font-bold px-2 py-1 bg-slate-100 rounded">SHILLONG /
+                                            CHERRAPUNJI</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600">Trekking to the Living Root Bridges and exploring
+                                        Mawsmai Caves.</p>
+                                </div>
+                            </div>
+                            <div class="relative pl-12">
+                                <div
+                                    class="absolute left-3 top-2 size-2.5 rounded-full bg-primary ring-4 ring-primary/20">
+                                </div>
+                                <div class="bg-white p-5 rounded-lg border border-slate-100 shadow-sm">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-bold text-forest-green">Day 6-7: The Rhino's Realm</h4>
+                                        <span class="text-xs font-bold px-2 py-1 bg-slate-100 rounded">KAZIRANGA</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600">Morning elephant safari and Jeep exploration in
+                                        the tall elephant grass.</p>
+                                </div>
+                            </div>
+                            <div class="relative pl-12">
+                                <div
+                                    class="absolute left-3 top-2 size-2.5 rounded-full bg-primary ring-4 ring-primary/20">
+                                </div>
+                                <div class="bg-white p-5 rounded-lg border border-slate-100 shadow-sm">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-bold text-forest-green">Day 8-10: Tribal Echoes</h4>
+                                        <span class="text-xs font-bold px-2 py-1 bg-slate-100 rounded">KOHIMA /
+                                            KISAMA</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600">Immersive heritage experience at the Hornbill
+                                        Festival site.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Reflections on the Green Frontier -->
+                <section class="mb-20 text-center max-w-2xl mx-auto px-4">
+                    <div class="mb-6 inline-block opacity-20">
+                        <span class="material-symbols-outlined text-6xl text-forest-green">format_quote</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-serif italic text-slate-800 leading-relaxed mb-6">
+                        "The Seven Sisters are not just states on a map, but a feeling of returning to a world where
+                        nature still dictates the rhythm of life. The mist here doesn't just hide the mountains; it
+                        invites you to look closer."
+                    </h2>
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="h-px w-12 bg-slate-300"></div>
+                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Reflections on the Green
+                            Frontier</p>
+                        <div class="h-px w-12 bg-slate-300"></div>
+                    </div>
+                </section>
+            </main>
+            <!-- Footer -->
+            <footer class="bg-slate-900 text-white py-12 px-6">
+                <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="text-center md:text-left">
+                        <h3 class="font-serif italic text-2xl mb-2">Seven Sisters Odyssey</h3>
+                        <p class="text-slate-400 text-sm">A curated experience by Heritage Trails India</p>
+                    </div>
+                    <div class="flex gap-6">
+                        <a class="hover:text-mist-teal transition-colors" href="#">Experience</a>
+                        <a class="hover:text-mist-teal transition-colors" href="#">Journal</a>
+                        <a class="hover:text-mist-teal transition-colors" href="#">About</a>
+                        <a class="hover:text-mist-teal transition-colors" href="#">Inquiry</a>
+                    </div>
+                    <div class="flex gap-4">
+                        <div
+                            class="size-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 cursor-pointer">
+                            <span class="material-symbols-outlined text-sm">public</span>
+                        </div>
+                        <div
+                            class="size-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 cursor-pointer">
+                            <span class="material-symbols-outlined text-sm">mail</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="max-w-5xl mx-auto mt-12 pt-8 border-t border-white/10 text-center text-slate-500 text-xs">
+                    © 2024 Heritage Trails. All rights reserved. Exploring the frontier, one story at a time.
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

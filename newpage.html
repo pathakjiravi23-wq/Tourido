@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tourido | Explore Destinations</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#16169c",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111121",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(17, 17, 33, 0) 0%, rgba(17, 17, 33, 0.8) 80%, rgba(17, 17, 33, 1) 100%);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- Navigation Bar -->
+        <header
+            class="fixed top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 md:px-16 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-3 text-primary">
+                    <span class="material-symbols-outlined text-3xl">explore</span>
+                    <h2 class="text-slate-100 text-2xl font-extrabold tracking-tight">Tourido</h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-slate-100 text-sm font-semibold hover:text-primary transition-colors"
+                        href="#">Destinations</a>
+                    <a class="text-slate-400 text-sm font-medium hover:text-slate-100 transition-colors"
+                        href="#">Tours</a>
+                    <a class="text-slate-400 text-sm font-medium hover:text-slate-100 transition-colors"
+                        href="#">Experience</a>
+                    <a class="text-slate-400 text-sm font-medium hover:text-slate-100 transition-colors"
+                        href="#">About</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 text-slate-400 hover:text-slate-100 transition-colors">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <button
+                    class="flex items-center gap-2 bg-primary px-5 py-2 rounded-full text-white text-sm font-bold hover:bg-opacity-90 transition-all">
+                    <span class="material-symbols-outlined text-lg">account_circle</span>
+                    <span>Sign In</span>
+                </button>
+            </div>
+        </header>
+        <main class="flex-1 pt-16">
+            <!-- Hero Section -->
+            <section class="relative h-[85vh] w-full flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img class="w-full h-full object-cover" data-alt="Majestic high-altitude mountain range with clouds"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYvG8Ls8hy-TTN5y6x8tkhb-bRChkwl9eLqKw7MMtrDkEh4j3LRNU35xmxvBiUWVu_RTNPtVrsOYrMhvv5QLimT4ygYGQEmI-slXw6V-JNkHXv4455k2nnbo3cIhwEgeCxa1ketgMwld9gFNnCuMoeOsgFN18_YYB_EVI0v0mFaiUSpQ5tpyRcwXmvficViCl_vF6f4UcwY8xh5meV3Enh9Vhd_QqHAZR_jbr3IIPLQos3gpiTcWYLjmiSuZys-V3TTJaG_cks7x4" />
+                    <div class="absolute inset-0 hero-gradient"></div>
+                </div>
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                    <h1 class="text-white text-5xl md:text-7xl font-black mb-6 leading-tight tracking-tight">
+                        A World of Wonder Awaits
+                    </h1>
+                    <p class="text-slate-200 text-lg md:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
+                        Explore the most curated journeys across the Indian subcontinent and beyond. Exceptional
+                        experiences designed for the modern explorer.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button
+                            class="w-full sm:w-auto px-8 py-4 bg-primary text-white rounded-xl font-bold text-lg hover:scale-105 transition-transform">
+                            Explore Destinations
+                        </button>
+                        <button
+                            class="w-full sm:w-auto px-8 py-4 glass-card text-white rounded-xl font-bold text-lg hover:bg-white/10 transition-colors">
+                            Watch the Film
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- Destination Regions -->
+            <section class="px-6 md:px-16 py-24 space-y-32 max-w-7xl mx-auto">
+                <!-- The Northern Frontier -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1 space-y-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-primary/20 text-primary border border-primary/30 text-xs font-bold uppercase tracking-widest">
+                            High Altitudes
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-100">The Northern Frontier</h2>
+                        <p class="text-slate-400 text-lg leading-relaxed">
+                            Ascend to the roof of the world. Experience the stark majesty of Ladakh's moonscapes, the
+                            serene turquoise of Pangong Tso, and the alpine wonder of Kashmir. From Leh's ancient
+                            monasteries to the lush valleys of Kullu-Manali, Tourido offers a peak into the sublime.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 text-slate-300">
+                                <span class="material-symbols-outlined text-primary">check_circle</span>
+                                Private helicopter transfers in Ladakh
+                            </li>
+                            <li class="flex items-center gap-3 text-slate-300">
+                                <span class="material-symbols-outlined text-primary">check_circle</span>
+                                Luxury glamping near the Himalayan peaks
+                            </li>
+                        </ul>
+                        <button class="text-primary font-bold flex items-center gap-2 group hover:gap-4 transition-all">
+                            View Northern Itineraries <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <div class="relative group">
+                            <div
+                                class="absolute -inset-4 bg-primary/10 rounded-3xl blur-2xl group-hover:bg-primary/20 transition-all">
+                            </div>
+                            <img class="relative rounded-2xl w-full h-[500px] object-cover shadow-2xl"
+                                data-alt="Snowy mountain peaks reflecting in a lake"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8nAU1jYFSRlTyVhKYx96aoRS3dAUjZMnW6x0WgWTA4TruYSLhNxmBVYIWLCJHz0mAdENTez78XwbDnOMEGVtCp4rNt91ZlJ1RBPpoyZdQSVL5_EreI-SmnfCeTwrqcrK0ieOcMegFObVU8PVs96Mbbk8YHmgQKOR4NSJMGCSwLEKXKuq3-WnImHGLikDACu9wZLsi5Zy2ZAJKz_kbPW-8EWWBu2_JBAmjBClL1iqO76kCGY3Ih_UlvJDDOjtPegEvVVN6UPIxbWw" />
+                        </div>
+                    </div>
+                </div>
+                <!-- The Sacred Pilgrimage -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="">
+                        <div class="relative group">
+                            <div
+                                class="absolute -inset-4 bg-orange-500/10 rounded-3xl blur-2xl group-hover:bg-orange-500/20 transition-all">
+                            </div>
+                            <img class="relative rounded-2xl w-full h-[500px] object-cover shadow-2xl"
+                                data-alt="Ancient Indian temple at sunset"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq3sr_iknVDF0qTmhr9laDC7huC4Hq-DTAdx-A17HU3QEmConWdQ1Tqlu231W1DcKtIZU8MHjktKKUvYN87VHlrRJC6KQWqjgE775tguWgtO068xL-CmwWr-4stspQsYnAvwIdf0k2aoOTDISwnQmxjbKhh7iSgkVMB47PUljV05VVBf1x91brAzsWACbvsaapkV-9Lpn0CdNW2GQMqHJe3JUBE0jLFz_Mjs4ofyTOcI7ZnqQXLNUJqvWxUyKGtZjE9lf0vjOLC00" />
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-bold uppercase tracking-widest">
+                            Spiritual Awakening
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-100">The Sacred Pilgrimage</h2>
+                        <p class="text-slate-400 text-lg leading-relaxed">
+                            Embark on a soul-stirring quest through India's spiritual heart. From the celestial heights
+                            of the Char Dham (Yamunotri, Gangotri, Kedarnath, Badrinath) to the coastal sanctity of
+                            Dwarka, Puri, and Rameswaram. Experience rituals that have remained unchanged for millennia.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="glass-card p-4 rounded-xl">
+                                <h4 class="text-white font-bold">Divine Energy</h4>
+                                <p class="text-xs text-slate-400">Curated temple access</p>
+                            </div>
+                            <div class="glass-card p-4 rounded-xl">
+                                <h4 class="text-white font-bold">Vedic Stays</h4>
+                                <p class="text-xs text-slate-400">Ashram-inspired luxury</p>
+                            </div>
+                        </div>
+                        <button
+                            class="text-orange-400 font-bold flex items-center gap-2 group hover:gap-4 transition-all">
+                            Begin the Pilgrimage <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- The Tropical Coastline -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1 space-y-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-xs font-bold uppercase tracking-widest">
+                            Coastal Paradise
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-100">The Tropical Coastline</h2>
+                        <p class="text-slate-400 text-lg leading-relaxed">
+                            Where the turquoise waters of the Arabian Sea and the Indian Ocean meet. Retreat to the
+                            sun-drenched beaches of Goa, the tranquil backwaters of Kerala, or the untouched coral reefs
+                            of the Andaman &amp; Nicobar Islands.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-slate-300">White
+                                Sands</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-slate-300">Coral
+                                Reefs</span>
+                            <span
+                                class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-slate-300">Palm-fringed
+                                Lagoons</span>
+                        </div>
+                        <button
+                            class="text-cyan-400 font-bold flex items-center gap-2 group hover:gap-4 transition-all">
+                            Escape to the Coast <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <div class="relative group">
+                            <img class="relative rounded-2xl w-full h-[500px] object-cover shadow-2xl"
+                                data-alt="Turquoise ocean water with palm tree shadows"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx9yRh9oD8vijK_THrz0k6FhtuqPNQaFYKYMCkSgPdhFneRZfDk8kFup5hhkhwk1ziHhg9arBSrIHx6hfcON4LHn8dtsU9On3AFzM_vLy0q-S55fhuU2-zg1rJveLmhpqXSVKzlp3YF46jfX3ooa9I8eJpZQZsVYoXvY_rCVjbMdLfN5Sz6T5h8AtmIFUuSqcnWfrALcgpzMxdV0jeHEcjFXxYYt9gCKqxO--m2eFCL9dxx3LJDRG0ltvGz-2C-pMvI0XF0JF_Mxk" />
+                        </div>
+                    </div>
+                </div>
+                <!-- North East & Royal Heritage (Grid) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- North East Odyssey -->
+                    <div class="glass-card rounded-3xl overflow-hidden group">
+                        <div class="h-64 overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="Misty green hills of North East India"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2U9cTub-ibgU0lKNhcbFdo2oVTQbm31AXnL7NT-SfYcI2Cbskk5m3m4OSv1PTf1I3YLY8MWv8W_GSRG6X1G03E6rtDBLRA1TiBh-MMy6b3DxyXqWgOJS0Pd3Kr-EnOcQLYfTnWCVypihQ-GJNRDD4PBhF8a2aPAg8Gx5GrOUNh4F0xvBMmPTd6xZKriMtlzxL8DC6aaI1-SQrjcRAK01OWprwhIqWfi9gSC-4KNtTgS9Gmps4v0DqqDcnQQAgEjosvB1SD0aFFos" />
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <h3 class="text-3xl font-bold text-white">The North East Odyssey</h3>
+                            <p class="text-slate-400">Discover the 'Seven Sisters'—a land of misty hills, vibrant tribal
+                                cultures, and pristine rainforests across Sikkim, Mizoram, and Arunachal Pradesh.</p>
+                            <a class="inline-flex items-center gap-2 text-primary font-bold" href="#">Discover Cultures
+                                <span class="material-symbols-outlined">chevron_right</span></a>
+                        </div>
+                    </div>
+                    <!-- Royal Heritage -->
+                    <div class="glass-card rounded-3xl overflow-hidden group">
+                        <div class="h-64 overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="Majestic Rajasthan fort during a golden sunset"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW7gAapg95ogL4og4sB9Qn2_UHRrgkmOlObe5Nf4kWj7Spb_Z5VKOvdESbvamLhsw2ff8EqNMa1m3DAXhIvd1-vPasGQ6Sp2lVCm3HCbDhCLUsyDvYGFQnQdb236FVrss5ZhV_vHWM6AQ19ihVhqyg6DkgFRLs7rxGiyfTm23pLvwqASklsgYd-MwsF6_bWfPPg5B8FZtAAAQt3F2T9ZSTo1OyeWtStRFUeukiuAjo6gbcJYlIK0PxCv77IY4psuZLDr2tJ1CSjmA" />
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <h3 class="text-3xl font-bold text-white">The Royal Heritage</h3>
+                            <p class="text-slate-400">Step into the land of Kings. Rajasthan’s golden deserts,
+                                formidable forts, and opulent palaces offer a glimpse into a grander era of history and
+                                luxury.</p>
+                            <a class="inline-flex items-center gap-2 text-primary font-bold" href="#">Experience Royalty
+                                <span class="material-symbols-outlined">chevron_right</span></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Final CTA Section -->
+            <section class="relative py-32 px-6 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img class="w-full h-full object-cover opacity-30"
+                        data-alt="Beautiful landscape at dusk with soft lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7nrJsUWHUJNjsdO82GnfFt3sZzMPQKr5o2nDenEOMts5MmO21NtPkT1vJPHxNhnKqp1uk0MSnBdtED9ajQjXzZFIouioPpNYvvrvEwyPAVLNbKEY-IKF6Lq1o_wYA6nde4OCxOUwjiovzV_R15XI8Tzgyy4wOQDU0jSj4GVFTjjIsTcyLP7rChTmTb_xRH9obNoTBrKRiENQO7EQPnk9_E3ftyJJNSM8rkReroPzjJzzc8pz0lqX62st-Ap6pJGnofhpwXUjCqew" />
+                    <div class="absolute inset-0 bg-background-dark/90"></div>
+                </div>
+                <div class="relative z-10 max-w-4xl mx-auto text-center space-y-8">
+                    <h2 class="text-4xl md:text-6xl font-black text-white">Ready for your next chapter?</h2>
+                    <p class="text-slate-400 text-xl max-w-2xl mx-auto">
+                        Your bespoke journey is just a conversation away. Let our experts craft an experience that is
+                        uniquely yours.
+                    </p>
+                    <button
+                        class="px-10 py-5 bg-primary text-white rounded-2xl font-black text-xl hover:shadow-[0_0_40px_rgba(22,22,156,0.4)] hover:scale-105 transition-all">
+                        Begin Your Journey
+                    </button>
+                    <div class="pt-12 flex flex-wrap justify-center gap-12 grayscale opacity-50">
+                        <span class="text-2xl font-bold italic tracking-tighter">Condé Nast Traveler</span>
+                        <span class="text-2xl font-bold italic tracking-tighter">NatGeo Exp</span>
+                        <span class="text-2xl font-bold italic tracking-tighter">Travel + Leisure</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-background-dark border-t border-white/5 px-6 md:px-16 py-12">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 text-primary">
+                        <span class="material-symbols-outlined text-2xl">explore</span>
+                        <h2 class="text-slate-100 text-xl font-extrabold tracking-tight">Tourido</h2>
+                    </div>
+                    <p class="text-slate-500 text-sm">Crafting extraordinary travel experiences across the Indian
+                        subcontinent since 2012.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Explore</h4>
+                    <ul class="space-y-4 text-slate-500 text-sm">
+                        <li><a class="hover:text-primary" href="#">Destinations</a></li>
+                        <li><a class="hover:text-primary" href="#">Curated Tours</a></li>
+                        <li><a class="hover:text-primary" href="#">Bespoke Travel</a></li>
+                        <li><a class="hover:text-primary" href="#">Luxury Stays</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Company</h4>
+                    <ul class="space-y-4 text-slate-500 text-sm">
+                        <li><a class="hover:text-primary" href="#">Our Story</a></li>
+                        <li><a class="hover:text-primary" href="#">Impact</a></li>
+                        <li><a class="hover:text-primary" href="#">Contact</a></li>
+                        <li><a class="hover:text-primary" href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Stay Inspired</h4>
+                    <div class="flex gap-2">
+                        <input
+                            class="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm w-full focus:ring-1 focus:ring-primary outline-none"
+                            placeholder="Email address" type="email" />
+                        <button class="bg-primary p-2 rounded-lg">
+                            <span class="material-symbols-outlined text-white">send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-600 text-xs">
+                <p>© 2024 Tourido Experiences Pvt Ltd. All rights reserved.</p>
+                <div class="flex gap-8">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

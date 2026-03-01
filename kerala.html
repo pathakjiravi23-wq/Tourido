@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Emerald Backwaters: Kerala Chronicles</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11d473",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102219",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .scrapbook-photo {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease
+        }
+
+        .scrapbook-photo:hover {
+            transform: rotate(0deg) scale(1.05) !important;
+            z-index: 10
+        }
+
+        .paper-texture {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAPacEm7biI0vg9yYZnM6WaxWdW8ubC8Ru9XxgpXvExnGbK13xJzc-gznG4Jvu2j3XMcN1nH2aY9xHLc6vu_MCzTDPcu0AvQDqpDmqz7VfQE5p01V1sJq1oTh0zrQgH5_WQuLezYxtz6v-8XDytfa3vb6e2l6UrBAlPDXCApjO-5cwTnpRLgGJXmA5vYaOfJCe9Q_0qyvJOm6Kb2XPXlpwl2YxinCU47fknh2zPhoW2_Qk_nrcPz1-koZvhiBZjMPAVB8GnB6_A2VY)
+        }
+
+        .palm-motif {
+            opacity: 0.05;
+            pointer-events: none;
+            position: absolute
+        }
+    </style>
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 selection:bg-primary/30">
+    <div
+        class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden paper-texture">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Navigation Header -->
+            <div id="navbar"></div>
+            <script src="./js/main.js"></script>
+            <main class="flex-1 max-w-[1200px] mx-auto w-full px-4 py-8">
+                <!-- Hero Section -->
+                <section class="relative rounded-xl overflow-hidden mb-12 group">
+                    <div class="aspect-[21/9] w-full bg-cover bg-center"
+                        data-alt="A traditional Kerala houseboat cruising through serene green backwaters at sunset"
+                        style='background-image: linear-gradient(to top, rgba(16, 34, 25, 0.9), transparent), url("https://lh3.googleusercontent.com/aida-public/AB6AXuALSz8Sqb-qW2t38PrXN4UU5F3_VpZtZr_ztpYuhDZj47JzWNFKDrLdm0Cyis46Y__wIrnZFDznkMfYjqZHqlw8QK45w5Q6MjQ7Xz8Vs9xwpXrk3vFSHC58dcV2qNGGbpQnnCqkUhc8tp-EpiJIDJzz-ZPMKreNhsTWW0IvaL2dtKDoAiaaW0ZekN2rVxtm-7gL9B5g8HRMhuTNZqV0B7NLOAnKWCzkAV6RRGUZR_T8YdsMK7j8rs0NgNHij2Cuy1TJnYUXNv8sqIk");'>
+                    </div>
+                    <div class="absolute bottom-0 left-0 p-8 md:p-12 w-full">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span
+                                class="px-3 py-1 bg-primary text-white text-xs font-bold rounded-full uppercase tracking-widest">Premium
+                                Journal</span>
+                            <span class="text-primary/80 text-sm font-medium">12 Oct 2023 - 22 Oct 2023</span>
+                        </div>
+                        <h1 class="text-white text-4xl md:text-6xl font-extrabold leading-tight mb-4 drop-shadow-lg">The
+                            Emerald Backwaters:<br />Kerala Chronicles</h1>
+                        <p class="text-slate-200 text-lg md:text-xl font-medium max-w-2xl italic">
+                            "A spiritual journey through God's Own Country, where time slows down to the rhythm of the
+                            water."
+                        </p>
+                    </div>
+                </section>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 relative">
+                    <!-- Left Sidebar: Tropical Nature Log (Timeline) -->
+                    <aside class="lg:col-span-3 order-2 lg:order-1">
+                        <div
+                            class="sticky top-24 bg-white dark:bg-slate-900/50 p-6 rounded-xl border border-primary/10 shadow-sm overflow-hidden">
+                            <div class="palm-motif -right-4 -top-4">
+                                <span class="material-symbols-outlined text-8xl text-primary">eco</span>
+                            </div>
+                            <h3
+                                class="text-primary text-sm font-bold uppercase tracking-wider mb-6 flex items-center gap-2">
+                                <span class="material-symbols-outlined">route</span>
+                                Nature Log: 10 Days
+                            </h3>
+                            <div
+                                class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-primary/20">
+                                <div class="relative pl-8">
+                                    <div
+                                        class="absolute left-0 top-1.5 size-6 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-background-light dark:ring-background-dark">
+                                        <span class="material-symbols-outlined text-xs">location_on</span>
+                                    </div>
+                                    <p class="text-[10px] text-primary font-bold">DAY 01-02</p>
+                                    <h4 class="font-bold text-sm">Arrival in Kochi</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Rainy canals &amp; spice
+                                        markets</p>
+                                </div>
+                                <div class="relative pl-8">
+                                    <div
+                                        class="absolute left-0 top-1.5 size-6 rounded-full bg-primary/30 flex items-center justify-center text-primary ring-4 ring-background-light dark:ring-background-dark">
+                                        <span class="material-symbols-outlined text-xs">hiking</span>
+                                    </div>
+                                    <p class="text-[10px] text-primary font-bold">DAY 03-05</p>
+                                    <h4 class="font-bold text-sm">Munnar Peaks</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Emerald tea gardens &amp; mist
+                                    </p>
+                                </div>
+                                <div class="relative pl-8">
+                                    <div
+                                        class="absolute left-0 top-1.5 size-6 rounded-full bg-primary/30 flex items-center justify-center text-primary ring-4 ring-background-light dark:ring-background-dark">
+                                        <span class="material-symbols-outlined text-xs">kayaking</span>
+                                    </div>
+                                    <p class="text-[10px] text-primary font-bold">DAY 06-08</p>
+                                    <h4 class="font-bold text-sm">Vembanad Life</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Floating through Alappuzha</p>
+                                </div>
+                                <div class="relative pl-8">
+                                    <div
+                                        class="absolute left-0 top-1.5 size-6 rounded-full bg-primary/30 flex items-center justify-center text-primary ring-4 ring-background-light dark:ring-background-dark">
+                                        <span class="material-symbols-outlined text-xs">waves</span>
+                                    </div>
+                                    <p class="text-[10px] text-primary font-bold">DAY 09-10</p>
+                                    <h4 class="font-bold text-sm">Southern Shores</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Varkala cliffs &amp; sunsets
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-8 pt-6 border-t border-primary/10">
+                                <img class="rounded-lg mb-2"
+                                    data-alt="Minimalist watercolor map of Kerala trail from Kochi to Trivandrum"
+                                    data-location="Kerala"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgUX7PWZuLp6em_3XjIS5DSXPiLT1k6ZCBVmXOccln9kJchECVnplULiIMCprbNOB37TExvpE6S8nR7K6vtvUTP6mXVXLY0C7wXoXwOcVVB2FI67X13HD9jo18oCRsXxBrv0h5UI3l9NbgoRl6Pj5FTndjUS6h7ykcNtWU3wvvH5nPVQv6yL7JI2W7IcAskFr3ba3F70rs2Uxjx-UOb2KaY8pHQscQugKDCIlk88oy8HdeqYsz_JxSD4GmQ8bGO0RkpMfoA09Jd0o" />
+                                <p class="text-[10px] text-center text-slate-400 italic">"The path of the monsoon
+                                    clouds"</p>
+                            </div>
+                        </div>
+                    </aside>
+                    <!-- Main Content: Chapterized Content & Scrapbook -->
+                    <div class="lg:col-span-9 order-1 lg:order-2 space-y-20">
+                        <!-- Chapter I -->
+                        <div class="relative">
+                            <div class="flex items-center gap-4 mb-8">
+                                <span class="text-5xl font-black text-primary/20">01</span>
+                                <div>
+                                    <h2 class="text-3xl font-bold">Chapter I: The Silent Backwaters</h2>
+                                    <p class="text-primary font-medium">Alappuzha &amp; Kumarakom</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                                <div class="prose dark:prose-invert">
+                                    <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+                                        Waking up to the gentle ripple of water against the teak wood of our houseboat.
+                                        The air is thick with the scent of lilies and salt. Here, the world exists in
+                                        shades of green I never knew existed. We drifted past palm-fringed villages
+                                        where children waved from the banks and fishermen cast their nets in perfect,
+                                        silent arcs.
+                                    </p>
+                                    <div class="mt-6 flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <span class="material-symbols-outlined text-primary mb-1">thermostat</span>
+                                            <span class="text-[10px] font-bold">28°C</span>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <span
+                                                class="material-symbols-outlined text-primary mb-1">humidity_percentage</span>
+                                            <span class="text-[10px] font-bold">82%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="relative h-80 flex items-center justify-center">
+                                    <!-- Photo 1: Backwaters -->
+                                    <div
+                                        class="absolute scrapbook-photo bg-white p-2 pb-10 rounded-sm -rotate-6 w-64 shadow-2xl z-20">
+                                        <img class="w-full h-48 object-cover"
+                                            data-alt="Close up of water lilies and palm reflections in Kumarakom"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGtXrxA7iKzUrpcl1pYmKGoEwdoFsgha35uguE5QLesyR0HMyJ1iOAHP35wbbkIyJMPbN-NuIBl7S0xCS6cE_SjDkLfHErPo1qVODvRHn8Ri2KMr1xX_ZA37Qye3VUGbrK05xilnQsnLGhgw3dqEabYNlR8_rQ0UVgbggQsEGjLgxyt2XdpxqTQCzuBQ9TQrkIuZmuKtiCsAILJDfkuNt6423MMiQvAMM_wm_2ANHa8bmJXOIbSRKUHpav1ZTtcnKV5Y4yyKgwH4I" />
+                                        <p class="mt-4 text-xs font-serif text-slate-600 text-center">Golden hour at
+                                            Vembanad</p>
+                                    </div>
+                                    <!-- Photo 2: Boat detail -->
+                                    <div
+                                        class="absolute scrapbook-photo bg-white p-2 pb-10 rounded-sm rotate-12 w-48 shadow-2xl translate-x-12 -translate-y-8 z-10">
+                                        <img class="w-full h-32 object-cover"
+                                            data-alt="Detailed carving on the prow of a traditional houseboat"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm76s4FJqbC-scmLhk2e5va5C0VrLz8f0IPnTltm70Yir2QnmVDiKc0A3EsLlUxFSI1ZNHBe7oxFFn0huGQPHEl6qinUvoUkiwH3SKRspVXXfZiwhoLYQJcUsKJIgv8iyX8eMZhRiiJFEQRQ1Smrp9QSi9QluqVrN59sMBs97Rs68EZzZGbz2btI9U1to-UP04jm_25T2IUNY9QrT0g-dBXf7A0RftrP3LuiQYNzDhLfGVW6hvVbk0jqB2bFYEjscBSkZam_UZbD4" />
+                                        <p class="mt-2 text-[10px] font-serif text-slate-600 text-center">Teak &amp;
+                                            Coir Craftsmanship</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Chapter II -->
+                        <div class="relative">
+                            <div class="flex items-center gap-4 mb-8">
+                                <span class="text-5xl font-black text-primary/20">02</span>
+                                <div>
+                                    <h2 class="text-3xl font-bold">Chapter II: Hills of Spice &amp; Tea</h2>
+                                    <p class="text-primary font-medium">Munnar &amp; Wayanad</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                                <div class="relative h-80 order-2 md:order-1 flex items-center justify-center">
+                                    <!-- Photo 1: Tea Gardens -->
+                                    <div
+                                        class="absolute scrapbook-photo bg-white p-2 pb-10 rounded-sm rotate-3 w-72 shadow-2xl z-20">
+                                        <img class="w-full h-56 object-cover"
+                                            data-alt="Endless rolling hills covered in manicured green tea plantations of Munnar"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKgJHnhN7dsJg4lqRmlMCZy9sTGxTm8JOFQSQs47lwQiA9NHgxaHb3TVvOu4HDLG4TKYtqx0BcYOvfO4jarXqnCurrjRRQfXi4zci9bM2PA4gswNOzUI1vHBFRo9dcZbxaK7pkWctqTtd3ON_ZEOfmczc24A2mLVvZfKQ_LMwcrCZfe_2FGN8GGLcKkuZfnkjCRSjBIqOf6VsyMMxOFuQD_7P5HlwEcpcaPWgHVkbvPrMkPQnSNY5LaHBNhRC0p-sag4M91JPXan4" />
+                                        <p class="mt-4 text-xs font-serif text-slate-600 text-center">The Carpet of
+                                            Emeralds</p>
+                                    </div>
+                                    <!-- Decoration -->
+                                    <div class="absolute -top-10 -left-10 text-primary/10 select-none">
+                                        <span class="material-symbols-outlined text-[160px]">local_florist</span>
+                                    </div>
+                                </div>
+                                <div class="prose dark:prose-invert order-1 md:order-2">
+                                    <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+                                        The humidity of the coast gives way to the crisp, cool air of the Western Ghats.
+                                        Munnar is a mosaic of tea leaves, each hill meticulously manicured by
+                                        generations of pickers. We spent the mornings lost in the mist and the
+                                        afternoons tasting the bold, earthy spices of Wayanad—cardamom, pepper, and
+                                        cinnamon straight from the vine.
+                                    </p>
+                                    <div
+                                        class="mt-6 flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-lg border border-primary/20 italic text-sm">
+                                        <span class="material-symbols-outlined text-primary text-sm">info</span>
+                                        "The Neelakurinji blooms once every 12 years here."
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Chapter III -->
+                        <div class="relative">
+                            <div class="flex items-center gap-4 mb-8">
+                                <span class="text-5xl font-black text-primary/20">03</span>
+                                <div>
+                                    <h2 class="text-3xl font-bold">Chapter III: Coastal Echoes</h2>
+                                    <p class="text-primary font-medium">Varkala &amp; Kochi</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                                <div class="space-y-6">
+                                    <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+                                        From the colonial charm of Fort Kochi with its giant Chinese fishing nets to the
+                                        dramatic red cliffs of Varkala. We watched a Kathakali performance, where every
+                                        eye movement told a thousand-year-old story. The journey ends where the land
+                                        meets the Arabian Sea, with sand the color of warm gold.
+                                    </p>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="scrapbook-photo bg-white p-2 rounded-sm -rotate-2 shadow-lg">
+                                            <img class="w-full h-40 object-cover"
+                                                data-alt="A Kathakali dancer in full traditional makeup and costume"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGgTElPBLciCffyD0tm9tzwRoYZMr1zB1905e1OUkQLoS1xA5oqNNNoDdHeDZ3SPSwF3GbeNxGd16i7yIOMGofb-49E57gaTRbk7PAmT3_AcSPNWn5daB9xXhaxMsl3CewznVFmL9T-GEtnwadS_0A-nN-YQXZL30gKun4Hu0K-yoBiji-3oYOmxiietRH2yFKs35Q2k8oyV3ysdTQ-pjkHl5uJUA8tuEux8LtjFUEHu2dMU6Gx-8gHdkkWofdHM5kVP6DgDrFsF0" />
+                                        </div>
+                                        <div class="scrapbook-photo bg-white p-2 rounded-sm rotate-6 shadow-lg">
+                                            <img class="w-full h-40 object-cover"
+                                                data-alt="The dramatic red laterite cliffs of Varkala beach at sunset"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPwykTyGE_OnqhBWvk2ivspj_ygFA05yEgWV0qHKZwb2JsfCHhncdQa7Q-PRO9vqYDPY2-E0jIsvOXI-APrAUkbxkqxuhrEWBK0Vlj-0mh_WktZy4ghHJ7jvqMUAbfaUL-YY_oVHVtaIRYXYUbnG9uY0DdPtRHrTvWiMLayFh2xZ-BxFOc6QoR3Jsox7owZyE9SV5nGf05wpNhLHscV0wuSDaDlYQWxMqYeJqY-2iwVxFXjFlSGgVGSIG81bE_wVtixO23vUQAx6s" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="bg-primary/5 rounded-xl p-8 border-2 border-dashed border-primary/20 relative">
+                                    <h4 class="font-bold text-xl mb-4 flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary">edit_note</span>
+                                        Traveler's Note
+                                    </h4>
+                                    <p class="font-serif italic text-slate-600 dark:text-slate-400 leading-loose">
+                                        "Kerala isn't just a destination; it's a frequency. You have to tune your soul
+                                        to its slow, rhythmic heartbeat. The sound of rain on a thatched roof, the taste
+                                        of coconut water by the road, and the way the locals smile—everything here feels
+                                        like a blessing from the earth itself."
+                                    </p>
+                                    <div
+                                        class="absolute -bottom-4 -right-4 size-20 rounded-full bg-primary/20 flex items-center justify-center opacity-50">
+                                        <span class="material-symbols-outlined text-4xl text-primary">ink_pen</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Scrapbook Footer Gallery -->
+                <section class="mt-24 pt-12 border-t border-primary/10">
+                    <h3 class="text-center text-2xl font-bold mb-12">Unpublished Memories</h3>
+                    <div class="flex flex-wrap justify-center gap-8 px-4">
+                        <div class="scrapbook-photo bg-white p-2 pb-8 rounded-sm -rotate-12 w-40 shadow-xl">
+                            <img class="w-full aspect-square object-cover"
+                                data-alt="Local woman drying spices on a jute mat"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU49cdL3D_xhQqhzw_uJLx_RFe3Tguwf8uc0oBTLw_K6xCCNw7FcVHQ3OXIsMW7K4DJXEvPXhTDwwWzaUDf5JGonqBecUYnveWEqKuqMSpkEJM3KXZqjwEo02LztTUednDmT-mpN4F-fIYCWC0aXXaDZ7WgKtMLzaW0MA1Z1lsfF8wlyX953cP5HUqM3cCSwKIszqCkJNcrN0uu2RgsWlZ2ld2rcST-Q2aRMIL8Ofa96X36HYtJN4xrqv4Huz6K_znWqWYEjNxg18" />
+                        </div>
+                        <div class="scrapbook-photo bg-white p-2 pb-8 rounded-sm rotate-6 w-44 shadow-xl translate-y-4">
+                            <img class="w-full aspect-square object-cover"
+                                data-alt="Traditional Kerala Sadya meal served on a banana leaf"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGHKhZLlEaplNF8JUczAd0KbuX5otC0xhRoukLWLuOh4w9mRaz7v7-MKXkOzIB8JZuldeNnWkL6qz12aOsNjz6IKQlCGQOvL5oCp7mvavUg2IhrOmr94fST8R_scbwyqMiOUgdjEx3V0yXwREVyeUubXYEnq3TyeQ_FFJS7KvXFlCpAPNQRNinvzFzfYggMdq3S7XfwVNCokisrAIZcxvZ6iYf6dMdJlyCuNHsrEiQzVEFqTEqUf9yayuJxQRf5bRk3h23pZHyyj0" />
+                        </div>
+                        <div
+                            class="scrapbook-photo bg-white p-2 pb-8 rounded-sm -rotate-3 w-36 shadow-xl -translate-y-4">
+                            <img class="w-full aspect-square object-cover"
+                                data-alt="A small canoe parked among coconut palms"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDazsXamIMKMVXJTK52OjtwhiPv3quWPeznBpqMt5xtFVh4LAC_YwNtOd3LARisO4sdEIB5RqfYO-XdECnxBfTlikfCSVAWpR0hSfAmxy-8dYX3-0grNlZiBxLt6xPrwc1rgt2z-_qpUvyqk74o7KrNLWiCAs4lyfFqHL5Owu7hbC0liohjVqstTkTYYxjFw_FH6khP9kiQOUl2FBOzAekR_7tC_21-Pqmd1UzbOABoORrRjVxlFMbgh6JKWCkEiG1Anz9GwNiFBdo" />
+                        </div>
+                        <div class="scrapbook-photo bg-white p-2 pb-8 rounded-sm rotate-12 w-48 shadow-xl">
+                            <img class="w-full aspect-square object-cover"
+                                data-alt="Mist rising over the Periyar wildlife sanctuary"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH85gD6rKtMlnGK970chh0-a8faheKLA_wftMgPXwVv3KBzA4IvHAv76bHemHvQfGYHpfU3vEpmZREo3lkHYMl6zqzhGt_x7s35nkI0XvSVmd54C67ZsZVMTunrBlJAvdvLzpd1DGfwUfg01u1UwiYpA5LuZc1S_QsdIQudKhKOEv5TAup4TPUkf7Fo-TpkgGeyFznmEQc_hh551dCNEcvTvtBMjnm7wYq6LeJiM23u5cuwa_k0SMWmnIKdunL_WO6IX7uckbrzWU" />
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <!-- Bottom Navigation -->
+            <footer
+                class="bg-white/90 dark:bg-background-dark/90 border-t border-primary/10 py-8 px-6 md:px-20 mt-12 backdrop-blur-md">
+                <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined text-primary text-3xl">local_library</span>
+                        <div class="text-left">
+                            <p class="font-bold text-lg">Tourido Chronicles</p>
+                            <p class="text-xs text-slate-500">A Travel Series by Tourido Journaling</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 text-sm font-bold uppercase tracking-widest text-slate-400">
+                        <a class="hover:text-primary transition-colors" href="#">Previous Edition</a>
+                        <a class="hover:text-primary transition-colors" href="#">Next Edition</a>
+                    </div>
+                    <div class="flex gap-4">
+                        <button
+                            class="size-10 rounded-full border border-primary/20 flex items-center justify-center hover:bg-primary/10 transition-colors">
+                            <span class="material-symbols-outlined text-xl">favorite</span>
+                        </button>
+                        <button
+                            class="px-6 h-10 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                            Full Gallery
+                        </button>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

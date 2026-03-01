@@ -1,0 +1,121 @@
+/* =========================
+   GLOBAL FONT SYSTEM
+========================= */
+
+/* Base font */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure inheritance everywhere */
+* {
+    font-family: inherit;
+}
+
+
+/* =========================
+   NAVBAR GLASS EFFECT
+========================= */
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(22, 22, 156, 0.08);
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #16169c;
+}
+
+
+/* =========================
+   NAV LINKS
+========================= */
+
+.nav-link {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    /* slate-600 */
+    letter-spacing: -0.01em;
+    transition: color 0.25s ease;
+}
+
+/* Hover color */
+.nav-link:hover {
+    color: #16169c;
+}
+
+/* Underline animation */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background-color: #16169c;
+
+    transform: scaleX(0);
+    transform-origin: right;
+
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.nav-btn {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #1639a0;
+    color: rgb(255, 255, 255);
+    padding: 8px 22px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(22, 22, 156, 0.25);
+}
+
+/* Hover effect */
+.nav-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(22, 22, 156, 0.35);
+}
+
+
+/* =========================
+   MOBILE MENU FIX
+========================= */
+
+#mobileMenu {
+    z-index: 40;
+}
+section {
+    scroll-margin-top: 100px;
+    /* adjust based on navbar height */
+}
+html {
+    scroll-behavior: smooth;
+}

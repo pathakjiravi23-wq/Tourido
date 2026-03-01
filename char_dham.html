@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tourido - Char Dham Yatra Journal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff9933",
+                        "gold": "#d4af37",
+                        "sandalwood": "#f1e5d1",
+                        "background-light": "#fdfaf6",
+                        "background-dark": "#23190f",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .mandala-bg {
+            background-image: radial-gradient(circle at center, rgba(255, 153, 51, 0.05) 0%, transparent 70%);
+            position: relative
+        }
+
+        .mandala-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBKOUwXm23KMRUjoQsjyAPZWf2cO40eICglnXmzMlTJiSq6RzDm99QxL0HIWHH5QFktvViNkCq9-lDUmll7BTD4bWPCplGS-n5q6VFottdrygtx_XJFt2LFNLTXz1yzt6kBUThW7bljdMq1BnhuSi9lmUX9tb3Hf1q7b92u-KDD-eHfLpwPQYKFlSogidHbnsUUvS_6mdXQgtjU73QL5SQbXELlVl5ypbj-JryPSNFViDs6ImvB3SmaxDuTRQq92usl8y93ZV_yLuU);
+            opacity: 0.3;
+            pointer-events: none
+        }
+
+        .scrapbook-photo {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 8px solid white
+        }
+
+        .parchment-texture {
+            background-color: #fcf5e5;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuC8O212LjT5UWtJHtXbOhAY-mUFqFFF1fpxEzR7u6M4aLkyi3EofHeho3IyHR_FWPJsQgjjWBMGH1WyUdKUQUGgNlUTQziSNgmEGObVcTHON12-XsQrEJTDVJl3yHeu8noYehJU6JwEvmiRo2ONYbkKU-zsQexotvgSvzKkeO6NYcpwzws4XN2RYZlRS9de3O_JY4bkgyhDiMAPqkmJTGgfG-UoBnMOEpkDXwfl3zAhvW64SDUn6Tisx4qXaQANWWV4AcVxMClYiCw)
+        }
+
+        .border-traditional {
+            border-style: solid;
+            border-image: linear-gradient(to right, #f93, #d4af37, #f93) 1
+        }
+    </style>
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="relative flex h-auto w-full flex-col overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <div id="navbar"></div>
+            <script src="./js/main.js"></script>
+            <main class="flex-1 max-w-5xl mx-auto w-full px-4 lg:px-0 py-8 space-y-12">
+                <section class="relative group">
+                    <div class="overflow-hidden rounded-xl h-[500px] relative shadow-2xl">
+                        <img class="w-full h-full object-cover"
+                            data-alt="Majestic snowy peaks of the Himalayas at sunrise"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4pqiHTpRDxiG-iel7MYGNxVazw6GAmyhlXCi7jcthgcGbTmI0dPA0vzIZnIinBZV6oThkESo2_3gslhy4S-vZv0tA0p5vwPWHrjSXuHvh4YZ3ZM4HzJJ_WM4m0jmp-GfJMmUk60R9_jCeOY0XzE7xFTFoKhX0VaLD3yHh42uv2tRxOvFeUxTqU_OxbForqDZjkR8sEtHVwqzxtJzO4aOHUwoi0sfBd8RGKdTkEb6SgBcn2zc-02SKZDSvpFRBdiZeFW2EPNTo1QI" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 lg:p-12">
+                            <span class="text-primary font-bold tracking-widest uppercase text-sm mb-2">Sacred
+                                Expeditions</span>
+                            <h1 class="text-white text-4xl lg:text-6xl font-extrabold leading-tight">The Sacred
+                                Quest:<br />Char Dham Yatra</h1>
+                            <p class="text-slate-200 mt-4 max-w-2xl text-lg">A journey of purification across the four
+                                abodes of the gods in the Garhwal Himalayas.</p>
+                        </div>
+                    </div>
+                </section>
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+                    <aside class="lg:col-span-4 space-y-6">
+                        <div
+                            class="p-6 parchment-texture rounded-xl border-2 border-primary/30 shadow-sm relative overflow-hidden">
+                            <div class="absolute -top-6 -right-6 opacity-10">
+                                <span class="material-symbols-outlined text-[120px] text-primary">filter_vintage</span>
+                            </div>
+                            <h3 class="text-primary font-bold text-xl mb-6 flex items-center gap-2">
+                                <span class="material-symbols-outlined">auto_stories</span>
+                                The Spiritual Log
+                            </h3>
+                            <div class="space-y-4 relative">
+                                <div class="absolute left-3 top-2 bottom-2 w-0.5 bg-primary/30"></div>
+                                <div class="flex items-center gap-4 relative z-10">
+                                    <div class="size-6 rounded-full bg-primary border-4 border-white"></div>
+                                    <div>
+                                        <p class="text-xs font-bold text-primary">DAY 1-2</p>
+                                        <p class="text-sm font-semibold">Haridwar &amp; Barkot</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 relative z-10">
+                                    <div class="size-6 rounded-full bg-primary border-4 border-white"></div>
+                                    <div>
+                                        <p class="text-xs font-bold text-primary">DAY 3</p>
+                                        <p class="text-sm font-semibold text-primary">Yamunotri Temple</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 relative z-10">
+                                    <div class="size-6 rounded-full bg-primary border-4 border-white"></div>
+                                    <div>
+                                        <p class="text-xs font-bold text-primary">DAY 4-5</p>
+                                        <p class="text-sm font-semibold">Uttarkashi &amp; Gangotri</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 relative z-10">
+                                    <div class="size-6 rounded-full bg-primary border-4 border-white"></div>
+                                    <div>
+                                        <p class="text-xs font-bold text-primary">DAY 6-7</p>
+                                        <p class="text-sm font-semibold">Guptkashi &amp; Kedarnath</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 relative z-10">
+                                    <div class="size-6 rounded-full bg-slate-300 border-4 border-white"></div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-500">DAY 8-10</p>
+                                        <p class="text-sm font-semibold">Pipalkoti &amp; Badrinath</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 relative z-10">
+                                    <div class="size-6 rounded-full bg-slate-300 border-4 border-white"></div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-500">DAY 11-12</p>
+                                        <p class="text-sm font-semibold">Srinagar &amp; Rishikesh</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm">
+                            <h4 class="font-bold text-sm mb-3">Map of Devotional Route</h4>
+                            <div class="aspect-square rounded-lg bg-slate-100 overflow-hidden">
+                                <img class="w-full h-full object-cover grayscale opacity-70"
+                                    data-alt="Topographic map of Uttarakhand Char Dham circuit"
+                                    data-location="Uttarakhand, India"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl27I8FbYT8_SxjX_hdaKmip-1Qo7l2gBQ69wCB08A0IneQQzw3y7pg4CrBQYPHZONKR8iXi7VOvbT8iYn-96x4ZtE0aRcaAu4HayHONT5XN1PMnY_yeipsXCe7E8NojsdbIRg2pOlHJ-jTwSxk7Mo7tlSCI9T5SRNlYFU-vafsHe1UoSow8gasQZ_HTUgW8lCR8D25RxcjOP_97l4As603pqtSSIPJoKYjkehWxPSHd5K6Q4qF-8lfzhnK0lf5bnjYj1IkkqXka0" />
+                            </div>
+                        </div>
+                    </aside>
+                    <div class="lg:col-span-8 space-y-16">
+                        <article class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="h-px flex-1 bg-primary/20"></div>
+                                <h2 class="text-2xl font-bold text-primary">Chapter I: Origins</h2>
+                                <div class="h-px flex-1 bg-primary/20"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div
+                                    class="rotate-[-2deg] scrapbook-photo w-full aspect-square overflow-hidden rounded">
+                                    <img class="w-full h-full object-cover"
+                                        data-alt="Traditional Hindu temple architecture details with carvings"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnF76epG5fxIWdmYPgwEBNPtwezXUKFohlJkVWzxBFLyRUBx2IgLMqHZhI_uaXsIf-baRa5LpNrcL5_Bwnh0L05X2Xia7ccbM-kPa0YBJTJOM1_toQz7BJWwehTfSLC6IeeSjKJtR0Yz19w6PJCrpkYvJ_lN60Ir-CuaDp5uXJePZSoW1OcqjSpxxOHuZl61VwfrctF8C04XRez-kOU4xPGAbcRYvLfPwqj-qJ6j8k2M-GDSQbxpL6G8ttospisHE6bDL43lXBLkM" />
+                                </div>
+                                <div
+                                    class="rotate-[3deg] scrapbook-photo w-full aspect-square overflow-hidden rounded translate-y-4">
+                                    <img class="w-full h-full object-cover"
+                                        data-alt="Glacial river flowing through mountain valley"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQGxne3_vV8P5NohvS9YrxyPPToPn-P7UcoC8QWEk1B8yw1VI3qqJii1Dpos7Ndp9rbkmhVJBn9MyCiOrZZL14JRm5HDaS3U5L3J7IQOPJvrQNY4ydtMdV-KRCPkCcLD_ahDQvaDG33O-dmksfsQ6Mm56Tb4bbkjVDOdZ1GX59-tJGqXCT4m15L_9fb3jpPYI70KcJ1mLeCH0fP9w3cXjzaCdAqGrGgu_xXB8z3h2-lpejP3GdSI2cnF1hzs-ynRefCOOb8iptDP0" />
+                                </div>
+                            </div>
+                            <div class="pt-8 mandala-bg p-6">
+                                <h3 class="text-xl font-bold mb-4 text-slate-800 dark:text-white">Yamunotri &amp;
+                                    Gangotri</h3>
+                                <p class="leading-relaxed text-slate-600 dark:text-slate-300 text-lg">
+                                    The journey begins where the rivers are born. Yamunotri, the seat of Goddess Yamuna,
+                                    sits perched in the rugged mountain side. Pilgrims cook rice in the thermal Surya
+                                    Kund as a divine offering. Moving eastward, Gangotri awaits—a pristine white temple
+                                    dedicated to Goddess Ganga, situated amidst deodar forests and the towering peaks of
+                                    the Bhagirathi massif. Here, the river is known as Bhagirathi, born from the icy
+                                    mouth of the Gaumukh glacier.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="h-px flex-1 bg-primary/20"></div>
+                                <h2 class="text-2xl font-bold text-primary">Chapter II: Divine Peaks</h2>
+                                <div class="h-px flex-1 bg-primary/20"></div>
+                            </div>
+                            <div class="relative min-h-[400px]">
+                                <div class="scrapbook-photo w-full h-[300px] rounded overflow-hidden">
+                                    <img class="w-full h-full object-cover"
+                                        data-alt="Kedarnath temple with huge mountain peaks in background"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFLm5yMiOteQSghMrMRDi4_Zny2vHPaPQHNegS6hcconVoxsM9so8LS5VCRfGc-pgpE6Rsvyerc-Y_HGOO1Yym-G2Z1pDdrM2pZraamSRUSr6Xb1Z8sOQ8mZ320dl5Ey6FYnW8ziOP-mTck1MAs9VleN-6HyShVqzRr4hx9pkIlQbJ_PklGV_8t9Fq0K4H6dGbOZ0APofEAUqMYrF6Rr6OxMiGJ2LF0vKUNgFgWhYXXzgwG0jfbszrw_00kyD5KWMyT68XFuDB1HM" />
+                                </div>
+                                <div
+                                    class="absolute -bottom-8 right-8 w-48 h-48 scrapbook-photo rotate-6 rounded overflow-hidden z-20">
+                                    <img class="w-full h-full object-cover"
+                                        data-alt="Evening arti ceremony at a Himalayan temple"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh9pK9__WldpNyfyG3tVkMON3ZivQC8W-7eaqGoYfaDaHKC_1iAoFKeO5PPrucB0nTZBxPWVR4r3nS1h03vurCIVCrCCBufmDbbpWfBOHMBg32wgZVYnncMSoJxEr0l9oJ8tcr5hbbH1ism3xPXKtJTIXHjZ2n_X_RsE81Au6zjtyDw8b8XFuViB44q4WhTouWpaufaFnpTr8vtDY5WzoJQroxVS2p4xVSLFOTh6ue7ASCsloCjl7dwxd1y3E3StheFKWb_7qp-Dk" />
+                                </div>
+                            </div>
+                            <div class="pt-12 p-6 parchment-texture border-l-4 border-primary rounded-r-xl">
+                                <h3 class="text-xl font-bold mb-4 text-slate-800 dark:text-white">Kedarnath &amp;
+                                    Badrinath</h3>
+                                <p class="leading-relaxed text-slate-600 dark:text-slate-300 text-lg italic">
+                                    "Where the silence speaks the loudest." Kedarnath, dedicated to Lord Shiva, is a
+                                    testament to faith, surviving the tests of time and nature. The trek to this
+                                    high-altitude shrine is as much about inner endurance as it is physical. Finally,
+                                    Badrinath, the abode of Lord Vishnu, stands colorful against the Neelkanth Peak—a
+                                    place where the material and spiritual worlds seamlessly merge.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <section class="border-t border-primary/20 pt-12 text-center pb-20">
+                    <div class="max-w-xl mx-auto space-y-4">
+                        <div class="flex justify-center mb-4">
+                            <span class="material-symbols-outlined text-primary text-5xl">spa</span>
+                        </div>
+                        <h2 class="text-2xl font-bold">Reflections on the Path</h2>
+                        <p class="text-slate-500">Each step on the Char Dham is a prayer. A journey not just through the
+                            mountains, but through the layers of one's own soul.</p>
+                        <button
+                            class="bg-primary hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-colors flex items-center gap-2 mx-auto mt-6">
+                            <span class="material-symbols-outlined">edit_note</span>
+                            Add My Journal Entry
+                        </button>
+                    </div>
+                </section>
+            </main>
+            <footer class="bg-background-dark text-slate-400 py-12 px-6 lg:px-40">
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-8">
+                    <div class="flex items-center gap-3">
+                        <div class="size-6 bg-primary rounded flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-xs">temple_hindu</span>
+                        </div>
+                        <h2 class="text-white text-lg font-bold tracking-tight">Tourido</h2>
+                    </div>
+                    <div class="flex gap-8 text-sm">
+                        <a class="hover:text-primary transition-colors" href="#">Destinations</a>
+                        <a class="hover:text-primary transition-colors" href="#">My Journal</a>
+                        <a class="hover:text-primary transition-colors" href="#">Plan Trip</a>
+                        <a class="hover:text-primary transition-colors" href="#">Support</a>
+                    </div>
+                    <p class="text-xs">© 2024 Tourido Sacred Journeys. All rights reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

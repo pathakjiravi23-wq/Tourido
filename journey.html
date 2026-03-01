@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tourido | Amalfi Coast Travel Journal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#16169c",
+                        "parchment": "#fdfcf0",
+                        "ink": "#1e1e2d",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111121",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                        "journal": ["Cormorant Garamond", "serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .parchment-texture {
+            background-color: #fdfcf0;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAqbY-pgaUqrsNHJFuv1XWFyLbCdyNJHO-V0pwRXZXOIsPzJZvdzk_C-j_pG6ld8V-XO1alZtcRQnrkKUJtLGMDa_99jUOlF41Cxr-SuTCFcWlc2be8g_sB5345wESgUOuLgeg5KcT5KD2vRr-qh3SUzk5zN7-7AYqaNdavRRnxM5rTicJ5HduFemYFTifQZtuifN4bzuppYwxKkOIf9UXOPVz3mBq7xnQv062lfATnu4WoPeC_rZTQKdQmw-YSyJX3exQKxrMn_Z4)
+        }
+
+        .serif-heading {
+            font-family: "Playfair Display", serif
+        }
+
+        .journal-text {
+            font-family: "Cormorant Garamond", serif
+        }
+
+        .photo-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)
+        }
+
+        .tape-effect {
+            position: absolute;
+            width: 80px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+            transform: rotate(-3deg);
+            top: -15px;
+            left: 50%;
+            margin-left: -40px;
+            border: 1px solid rgba(255, 255, 255, 0.2)
+        }
+    </style>
+</head>
+
+<body
+    class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 selection:bg-primary/30">
+    <!-- Sticky Navigation (Bookmark Style) -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex justify-between items-center bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-3xl">menu_book</span>
+            <span class="text-xl font-extrabold tracking-tight text-primary">Tourido</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 font-medium text-sm uppercase tracking-widest">
+            <a class="hover:text-primary transition-colors" href="#essence">The Essence</a>
+            <a class="hover:text-primary transition-colors" href="#gems">Cultural Gems</a>
+            <a class="hover:text-primary transition-colors" href="#trails">Hidden Trails</a>
+            <a class="hover:text-primary transition-colors" href="#log">Travel Log</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+            <button
+                class="bg-primary text-white px-5 py-2 rounded-full font-bold text-sm shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                Explore Maps
+            </button>
+        </div>
+    </nav>
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-8 right-8 z-50 flex flex-col gap-3">
+        <button
+            class="flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white px-6 py-3 rounded-full shadow-2xl border border-primary/10 hover:-translate-y-1 transition-all group">
+            <span class="material-symbols-outlined text-rose-500 group-hover:fill-current">favorite</span>
+            <span class="font-bold">Wishlist</span>
+        </button>
+        <button
+            class="flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-full shadow-2xl hover:-translate-y-1 transition-all">
+            <span class="material-symbols-outlined">payments</span>
+            <span class="font-bold text-lg">Book Now</span>
+        </button>
+    </div>
+    <main class="parchment-texture min-h-screen pt-20">
+        <!-- Hero Section: The Cover -->
+        <section
+            class="relative h-[90vh] flex items-center justify-center overflow-hidden mx-4 my-4 rounded-xl shadow-2xl">
+            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 scale-105"
+                data-alt="Stunning panoramic view of Positano colorful houses on cliffs"
+                style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDcvP9fOgzUFuehshjG3CuZ0aQ7QjjkSlPYCtspP6SHXcGMiXq_zhScKNTihgSKLesj90-tbg3jlcZ7SPLHF5m6OKWphDb0C_inxEnuLX8-zYy_e6fCCRUPK41MZ7_ExZN_sdjpWNvnzhe9-kue4AXzlMJtPpT8PK-vG0OXhjDTBUUkkmQWL5GHwuKn6NEBAPYihRiFnBhmnBpDjWRjTC4cakw58QSYat23UB-HzVTkiqRKEtlIP-63uYc0kUrmf5zxRusgz4Cq1Go')">
+            </div>
+            <div class="relative text-center text-white space-y-4 px-6">
+                <p class="uppercase tracking-[0.5em] text-sm md:text-base font-light opacity-90">An Italian Masterpiece
+                </p>
+                <h1 class="serif-heading text-6xl md:text-9xl italic font-bold leading-none">Amalfi Coast</h1>
+                <p class="journal-text text-xl md:text-3xl italic max-w-2xl mx-auto opacity-80">
+                    "Where the sea meets the vertical city in a symphony of pastel colors."
+                </p>
+                <div class="pt-12">
+                    <a class="material-symbols-outlined text-4xl animate-bounce cursor-pointer"
+                        href="#essence">keyboard_double_arrow_down</a>
+                </div>
+            </div>
+            <!-- Page Edge Texture -->
+            <div
+                class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-black/20 to-transparent pointer-events-none">
+            </div>
+        </section>
+        <!-- Chapter I: The Essence -->
+        <section class="max-w-6xl mx-auto px-6 py-24 space-y-16" id="essence">
+            <div class="text-center space-y-4">
+                <span class="text-primary font-bold tracking-[0.3em] uppercase text-xs">Volume 01</span>
+                <h2 class="serif-heading text-4xl md:text-6xl text-ink">Chapter I: The Essence</h2>
+                <div class="w-24 h-px bg-primary/30 mx-auto mt-4"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 journal-text text-2xl leading-relaxed text-slate-800">
+                    <p>
+                        The Amalfi Coast is a 50-kilometer stretch of coastline along the southern edge of Italy’s
+                        Sorrentine Peninsula, in the Campania region. It’s a popular holiday destination, with sheer
+                        cliffs and a rugged shoreline dotted with small beaches and pastel-colored fishing villages.
+                    </p>
+                    <p class="italic text-primary/80 border-l-4 border-primary/20 pl-6 py-2">
+                        "The scent of lemon groves fills the air, carried by a warm Mediterranean breeze that whispers
+                        tales of ancient maritime republics."
+                    </p>
+                    <p>
+                        The coastal road between the port city of Salerno and clifftop Sorrento winds past grand villas,
+                        terraced vineyards and cliffside lemon groves.
+                    </p>
+                </div>
+                <div class="relative group">
+                    <div
+                        class="bg-white p-4 photo-shadow rounded-sm rotate-3 group-hover:rotate-0 transition-transform duration-500">
+                        <img alt="Coastal view of Amalfi" class="w-full aspect-[4/5] object-cover rounded-sm"
+                            data-alt="Traditional narrow street in an Italian coastal village"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmyAviMHPMfcdyoE8v_2mhvKZ1e5A60Zwu2jluhYdS8QpDgZtx2OLpPCdOYssB3eVZQrSXPFOxlNrtFQU7K14XUdmZZVnbXE3Ea1PSgD5KQHeyHfu2nFLl06VxcaJOXNiMeoXeHLHsK5xo1130ic6iCmtPw_o0mgKJvfeJ4SGwfgJdVsvoMiinwtHYjASdyZhtoVQqbqMiI5BzTW18vzsjAfEmfmfH55Yqx0LwsZu7UdCtmz_Gp9ucg5N1Epd2V8BkTp4u5P3YMkw" />
+                        <p class="journal-text text-center mt-4 text-slate-500 italic">Piazza del Duomo, July 2024</p>
+                    </div>
+                    <div class="tape-effect"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Chapter II: Cultural Gems (Scrapbook Gallery) -->
+        <section class="bg-primary/5 py-24" id="gems">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="serif-heading text-4xl md:text-6xl text-ink">Chapter II: Cultural Gems</h2>
+                    <p class="journal-text text-xl mt-4 opacity-70 italic">Art, Architecture, and Flavors of the Coast
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <!-- Photo 1 -->
+                    <div class="md:mt-12">
+                        <div
+                            class="bg-white p-3 photo-shadow rounded-sm -rotate-2 hover:rotate-0 transition-all duration-300">
+                            <img alt="Positano Architecture" class="w-full aspect-square object-cover"
+                                data-alt="Close up of colorful architectural details in Positano"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC-WNrwFjpmz8zWK1HvliLbfUAzUUotp7fxr9NYwBJMJ4-d_BaydeyWtMClg1RVWeAJ0dCer0NpnQ6gsLHQK3z1SgYzD_RwSkF9E4edy_2B8kfQ2E_m1y_97W4n5nbxG8cnRty9MEwhigRg_Z5iMJ6sDfXsOUwGrf_4NV9PA2nO2libmEyfFWdGLUP1HDrKLkPxJyBdF32HRqh-6SoRiIcsXa2_Rlvl1Kq9ECqOWQTgRJNcMra5Vv1iMHAUQe7N-bhURDE-221FV8" />
+                            <div class="mt-4 flex justify-between items-center text-slate-600 px-2">
+                                <span class="journal-text italic">Vertical Living</span>
+                                <span class="material-symbols-outlined text-primary/40">location_on</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Photo 2 -->
+                    <div>
+                        <div
+                            class="bg-white p-3 photo-shadow rounded-sm rotate-3 hover:rotate-0 transition-all duration-300 relative">
+                            <div class="tape-effect"></div>
+                            <img alt="Amalfi Food" class="w-full aspect-[3/4] object-cover"
+                                data-alt="Fresh lemons and Italian pasta on a rustic table"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk-tqTaNu-NRLquZrmvVEbq6yJaQgpLDp44bezq4IuoJz-c_jXKVZJwjmZqdhPK8t1IlCcbdOKLcoRqIk3Om_yEgEYbTtzArTOb-_eFfFuTEwt3E91fGnaJ9LWaTWr_4lG4Wltd5i3a9-QsYeB0tChgrhOuBeMQNzmV5h4YVv65EKVwSLrDU2njzvC3qvcbk3yTPuIR5ZwI3nYuoOpwsO5L40Q0nXwPst5a70lkD3GeckgOu_S5JdQk4BPOkQ9ihBDDDKF70XDoCQ" />
+                            <div class="mt-4 text-center text-slate-600">
+                                <span class="journal-text italic">The Scent of Limoncello</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Photo 3 -->
+                    <div class="md:mt-24">
+                        <div
+                            class="bg-white p-3 photo-shadow rounded-sm -rotate-6 hover:rotate-0 transition-all duration-300">
+                            <img alt="Ravello Gardens" class="w-full aspect-square object-cover"
+                                data-alt="Beautiful garden terrace overlooking the Mediterranean sea"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPIC5nwKdaYwUx4H0AlsYwa48gTb1K0grsuDdal2KMkCtuG4UMZYO-1guzPgXzqqteoCyEVFsROdLX2Qp0DTVae-eo_0Z7lKgzL7siPTwyafW_uvK-13y8liVDR82WIGnuBZVOtubOWmWAnOFjQ0ep820v7aU4ikooj2uiLvaZ160j5cpcMAPgFa1brqH1r3mj9eqc6PbA24AC8F7qNI2nE_PcvfroL-AzNoUCwcL01xMYafTi-Qqdfu7PbjVIPWvuZp3-5jRBsvc" />
+                            <div class="mt-4 flex justify-between items-center text-slate-600 px-2">
+                                <span class="journal-text italic">Villa Cimbrone Gardens</span>
+                                <span class="material-symbols-outlined text-primary/40">local_florist</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Chapter III: Hidden Trails (Interative Log) -->
+        <section class="max-w-4xl mx-auto px-6 py-24" id="log">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="serif-heading text-4xl md:text-6xl text-ink">The Travel Log</h2>
+                <p class="journal-text text-xl italic opacity-70">Day-by-Day Journey Notes</p>
+            </div>
+            <div class="relative border-l-2 border-primary/20 ml-4 md:ml-0 space-y-12">
+                <!-- Day 1 -->
+                <div class="relative pl-8 group">
+                    <div
+                        class="absolute -left-3 top-0 w-6 h-6 bg-primary rounded-full border-4 border-parchment shadow-md">
+                    </div>
+                    <div
+                        class="bg-white/50 p-8 rounded-xl photo-shadow border border-primary/5 hover:bg-white transition-colors duration-300">
+                        <span class="journal-text text-primary text-2xl font-bold italic">Day 01: Arrival in
+                            Sorrento</span>
+                        <p class="mt-4 journal-text text-xl leading-relaxed text-slate-700">
+                            Check-in at the Grand Hotel Excelsior Vittoria. Sunset dinner overlooking the bay. The
+                            lights of Naples across the water looked like fallen stars. Note: Must try the handmade
+                            Scialatielli pasta again.
+                        </p>
+                        <div class="mt-6 flex gap-4">
+                            <span
+                                class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider rounded-full">Coastal
+                                View</span>
+                            <span
+                                class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider rounded-full">Fine
+                                Dining</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Day 2 -->
+                <div class="relative pl-8 group">
+                    <div
+                        class="absolute -left-3 top-0 w-6 h-6 bg-primary rounded-full border-4 border-parchment shadow-md">
+                    </div>
+                    <div
+                        class="bg-white/50 p-8 rounded-xl photo-shadow border border-primary/5 hover:bg-white transition-colors duration-300">
+                        <span class="journal-text text-primary text-2xl font-bold italic">Day 02: Path of the
+                            Gods</span>
+                        <p class="mt-4 journal-text text-xl leading-relaxed text-slate-700">
+                            Hiked the 'Sentiero degli Dei'. Vertiginous heights but breathtaking panoramas. Stopped in
+                            Nocelle for fresh lemonade squeezed by an elderly man who’s lived there 80 years. Authentic
+                            soul of Italy.
+                        </p>
+                    </div>
+                </div>
+                <!-- Day 3 -->
+                <div class="relative pl-8 group">
+                    <div
+                        class="absolute -left-3 top-0 w-6 h-6 bg-primary rounded-full border-4 border-parchment shadow-md">
+                    </div>
+                    <div
+                        class="bg-white/50 p-8 rounded-xl photo-shadow border border-primary/5 hover:bg-white transition-colors duration-300">
+                        <span class="journal-text text-primary text-2xl font-bold italic">Day 03: Private Boat to
+                            Capri</span>
+                        <p class="mt-4 journal-text text-xl leading-relaxed text-slate-700">
+                            Rented a classic wooden gozzo boat. Swam in the Emerald Grotto. The water is a shade of blue
+                            that I didn't know existed in nature. Pure bliss.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <img alt="Boat tour Capri" class="rounded-lg object-cover h-32 w-full"
+                                data-alt="Traditional wooden boat on crystal clear turquoise water"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZRfaJUbV0q1XHlkX2zwRHWOkaVen9zOEQgH_aKhw9aE7QFFkwxleUXtRUlT4nFRBe9AUZFZUxqcdI9VKv51daytE-zBVhYRI8HPqOMn0GzawFoGdxfoHZBcqlGpXbhpw8y67E-q-m3XkYUxwjqgp4TV5VG-5pVE8kgbF1epWpseHDfPaa-1KWYnZcMSZWei5GgmwYN9xJ7uziXDECnTX4ri1_mkMZ0b4nX9vXAvK2ky7DISh3te0fL71UetfNknK4K4FRskFBxrw" />
+                            <img alt="Grotto view" class="rounded-lg object-cover h-32 w-full"
+                                data-alt="View from inside a sea cave looking out at blue water"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbe0UAtMKaW35JHD6sJQ_NvaC0Atlu7JFXubYFxNEmJP0UI2eCtl3FGKipWjezciAlIBASPHmxWwQeD1K9EkeYiKViL_VDk4PWOvg3vCOHP7OI_Rkhwu060jS9pAcHoobHtFdSYPzIQ0-iizmbFrR3_m_sPuXPw84qTQEx7aYjUcebbtfHTJnhKk5WrPpqJQVbdAdMJu5BHiRhNpVsMhglpBRgZfxgD7M7lU3MZF1i6K3EFVtrZYZbDh32YDNTzcgSt6hB-q63pj4" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Traveler's Postcard Section -->
+        <section class="max-w-4xl mx-auto px-6 py-24">
+            <div
+                class="bg-white p-8 md:p-16 photo-shadow rounded-sm flex flex-col md:flex-row gap-12 border-r-[12px] border-primary/5 relative">
+                <!-- Left Side: Message -->
+                <div class="flex-1 space-y-6">
+                    <div class="flex items-center gap-2 text-primary font-bold italic text-xl">
+                        <span class="material-symbols-outlined">edit_note</span>
+                        <span>A Note from the Explorer</span>
+                    </div>
+                    <p class="journal-text text-3xl italic leading-tight text-ink">
+                        "If you only visit one place in Italy, let it be the Amalfi Coast. It doesn't just fill your
+                        camera; it fills your soul with a beauty that lingers long after you've returned home."
+                    </p>
+                    <div class="journal-text text-xl pt-4">
+                        <p class="font-bold">Sofia Martellini</p>
+                        <p class="text-slate-500 italic">Travel Curator at Tourido</p>
+                    </div>
+                </div>
+                <!-- Right Side: Postcard Details -->
+                <div class="w-full md:w-1/3 flex flex-col justify-between border-l border-slate-100 pl-0 md:pl-12">
+                    <div class="flex justify-end">
+                        <div
+                            class="w-20 h-24 border-2 border-slate-200 bg-slate-50 flex items-center justify-center p-2">
+                            <div class="text-center">
+                                <span class="material-symbols-outlined text-3xl text-slate-300">landscape</span>
+                                <p class="text-[8px] uppercase tracking-tighter text-slate-400 font-bold mt-1">Italia
+                                    Poste</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 journal-text text-lg italic text-slate-400 mt-12">
+                        <div class="border-b border-slate-200 pb-1">To: The Dreamers</div>
+                        <div class="border-b border-slate-200 pb-1">Everywhere, Earth</div>
+                        <div class="border-b border-slate-200 pb-1">Universe 001</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="bg-ink text-white py-16 px-6">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-2 space-y-6">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-4xl">menu_book</span>
+                        <span class="text-3xl font-extrabold tracking-tight">Tourido</span>
+                    </div>
+                    <p class="text-slate-400 max-w-sm font-light leading-relaxed">
+                        Curating the world's most evocative journeys since 2012. Join us as we write the next chapter of
+                        your adventure.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="p-2 bg-white/5 rounded-full hover:bg-primary transition-colors" href="#"><span
+                                class="material-symbols-outlined">share</span></a>
+                        <a class="p-2 bg-white/5 rounded-full hover:bg-primary transition-colors" href="#"><span
+                                class="material-symbols-outlined">mail</span></a>
+                        <a class="p-2 bg-white/5 rounded-full hover:bg-primary transition-colors" href="#"><span
+                                class="material-symbols-outlined">language</span></a>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-bold text-lg uppercase tracking-widest text-primary">Discover</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a class="hover:text-white transition-colors" href="#">Italy Collections</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Mediterranean Trails</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Boutique Stays</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Cultural Guides</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-bold text-lg uppercase tracking-widest text-primary">Journal</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a class="hover:text-white transition-colors" href="#">Our Story</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Traveler Logs</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Expert Notes</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 text-center text-slate-500 text-sm">
+                © 2024 Tourido Experiences. Hand-crafted with passion. All rights reserved.
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>

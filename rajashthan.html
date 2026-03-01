@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#221e10",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <title>Rajasthan: The Land of Kings</title>
+    <style>
+        .parchment-texture {
+            background-color: #f8f8f5;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCwgW8EZnE9M-GgyEgwbhyDjzvxdhCxG3ab4bqmiuJgPbsJayxTNHTI4XgJ5Tc8n2RvQOPQzQjkGDz7aRCLWCMsZEaWb-1zXiC-AAKMP3XmuoyOqQx3r1_c3zY9H1BlK3zS9o6zd0tOnf-gTbzz9rL_D2PJAo39ViGCcM_ZcI9YSbHMCX28UbReKTwDpfppJ3nkuZVh5zlyyWhjmAZMRYvO_zVzaRngpc1M-N4ztSnMO60Ae7fAiAe3RN_aJzCGx5fr3eZKZrrRBKM)
+        }
+
+        .rotated-photo-right {
+            transform: rotate(2deg)
+        }
+
+        .rotated-photo-left {
+            transform: rotate(-2deg)
+        }
+
+        .royal-border {
+            border: 8px double #f4c025
+        }
+    </style>
+        <link rel="stylesheet" href="global.css">
+    </head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Top Navigation -->
+            <div id="navbar"></div>
+            <script src="./js/main.js"></script>
+            <main class="flex-1 max-w-[1200px] mx-auto w-full px-4 lg:px-10 py-8">
+                <!-- Hero Section -->
+                <section class="relative mb-16">
+                    <div class="@[480px]:p-4">
+                        <div class="flex min-h-[520px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-xl lg:rounded-3xl items-center justify-center p-8 text-center shadow-2xl relative overflow-hidden group"
+                            data-alt="Majestic Amer Fort at sunset in Jaipur"
+                            style='background-image: linear-gradient(rgba(34, 30, 16, 0.4) 0%, rgba(34, 30, 16, 0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCfK0C5l3n2xa4l1ZHfMft-DzfxIG1LJZCTgPFrRDfsml5NFSsPkVlg1VG1SWBmhUoG_BYEvgSz_4YlfPTsNblxyJv_m24arcbnFaLH6T17xFirJ7hm4PnosZFb2h2V3F8XLSdw7CGwkla2WKlrJkBx7Y3Ld4n7mzlVFl3IzFA_DBwPfj2uBto2fSf4aWK8G1rUr_oMcU6er9gWnUCvyyMBzfE2VNzWMC_uId9X_bZ1WU-qD0gS6fUW8NQgjibAwKrLjMkDW1vXvUs");'>
+                            <div class="z-10 max-w-2xl">
+                                <span
+                                    class="bg-primary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-background-dark mb-4 inline-block">The
+                                    Royal Heritage</span>
+                                <h1
+                                    class="text-white text-5xl lg:text-7xl font-black leading-tight mb-4 drop-shadow-lg">
+                                    Rajasthan Chronicles
+                                </h1>
+                                <p class="text-white/90 text-lg lg:text-xl font-medium italic mb-8">
+                                    "A Journey Through the Land of Kings where every stone tells a story of valor."
+                                </p>
+                                <button
+                                    class="bg-primary hover:bg-primary/90 text-background-dark px-8 py-4 rounded-xl font-bold transition-transform hover:scale-105 shadow-xl flex items-center gap-2 mx-auto">
+                                    <span>Begin the Journey</span>
+                                    <span class="material-symbols-outlined">arrow_downward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Heritage Log Timeline -->
+                <section class="mb-24 parchment-texture p-8 rounded-2xl border border-primary/20 shadow-inner"
+                    id="timeline">
+                    <h2
+                        class="text-3xl font-bold mb-10 text-center border-b-2 border-primary/30 pb-4 flex items-center justify-center gap-3">
+                        <span class="material-symbols-outlined text-primary">history_edu</span> Heritage Log: 10-Day
+                        Odyssey
+                    </h2>
+                    <div class="relative">
+                        <div class="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-primary/30"></div>
+                        <div class="space-y-12 relative">
+                            <!-- Day 1-2 -->
+                            <div class="flex items-center justify-between w-full">
+                                <div class="w-5/12 text-right pr-8">
+                                    <h4 class="font-bold text-primary">Day 1-2</h4>
+                                    <p class="font-bold text-lg">Jaipur</p>
+                                    <p class="text-sm opacity-80">Arrival at the Pink City. Explored City Palace and
+                                        Hawa Mahal.</p>
+                                </div>
+                                <div class="w-2 h-2 rounded-full bg-primary ring-4 ring-primary/20 z-10"></div>
+                                <div class="w-5/12 pl-8">
+                                    <div class="w-32 h-24 bg-white p-1 shadow-md rotated-photo-right">
+                                        <img class="w-full h-full object-cover"
+                                            data-alt="Intricate architecture of Jaipur City Palace"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzdLK6PnR3X5Ker7wzjmWBuRcB-h_W9FOYBHDznjEDD8v44br-_-TffTkRC-teTWKfFUr57Epa-yY51vqNE3ghxS0WUQT5g00NOVDSZLJuzWzgYHQOGMI4m5ND0NibMs3nmIxmYPbBSQHcwXsb-Com95sINCwqfOJzuzbM6jsgz44HRJYDRiNrJw4fbFBaEfVq0Vl4oTaiFk1MKxguAoQ2wgxi4ZdzMmlTpV7eVEP5L7jHImkj2mwjRWJcJeGsIYRiViIjoKrJIXg" />
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Day 3-4 -->
+                            <div class="flex items-center justify-between w-full flex-row-reverse">
+                                <div class="w-5/12 text-left pl-8">
+                                    <h4 class="font-bold text-primary">Day 3-4</h4>
+                                    <p class="font-bold text-lg">Pushkar &amp; Udaipur</p>
+                                    <p class="text-sm opacity-80">Holy dips at Pushkar Lake and sunset boat ride in Lake
+                                        Pichola.</p>
+                                </div>
+                                <div class="w-2 h-2 rounded-full bg-primary ring-4 ring-primary/20 z-10"></div>
+                                <div class="w-5/12 pr-8 flex justify-end">
+                                    <div class="w-32 h-24 bg-white p-1 shadow-md rotated-photo-left">
+                                        <img class="w-full h-full object-cover"
+                                            data-alt="The serene Taj Lake Palace Udaipur"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF0cCuA4Zmvbzl6WID__NBS-fmpf2z-qA-gk1yqbxMxZUddKzV-KF9PbejrLTyb7GpYq33HCZCHR4lfR0-1_no3gRhL7Vr2IPGYz3SBmPjN4-PizRdte_zT4fFhbYE1XIQN2y86KGaNiPeoYTPuJsYgBCh7lkFVvzsOxAkT4CfGuu2pYOLLwSN6_z8PbrhFS3gFii0BG0TX4iR2ger3wcORnrjBgFkekrJcvQsCJO7VofEIXWdxvlwXNSrwAXc75RwZYWO2o3ADOU" />
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Day 5-10 -->
+                            <div class="flex items-center justify-between w-full">
+                                <div class="w-5/12 text-right pr-8">
+                                    <h4 class="font-bold text-primary">Day 5-10</h4>
+                                    <p class="font-bold text-lg">Jodhpur &amp; Jaisalmer</p>
+                                    <p class="text-sm opacity-80">Blue alleys of Jodhpur and the shifting dunes of the
+                                        Thar Desert.</p>
+                                </div>
+                                <div class="w-2 h-2 rounded-full bg-primary ring-4 ring-primary/20 z-10"></div>
+                                <div class="w-5/12 pl-8">
+                                    <div class="w-32 h-24 bg-white p-1 shadow-md rotated-photo-right">
+                                        <img class="w-full h-full object-cover"
+                                            data-alt="Camel safari in Jaisalmer desert"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3qzKvhvyI12Jh3tLTIZJb-TpXhBy4SQfITV1IpEPnMNYyJ-fkKV5Zm5pcrGrjwO-lETi_7z8meUkLwj9SwkJ_zFuvx4J9RTpJZyMiGUKzLa_oOwI3ZoArvze1q0XTtqy7pHCKrCD2ITdvLZDNXaebokeHpL8oMzqM2uJXT-xBT8urBogzEY988bxSWUuiywFGvePQ9Z_F2e2stlDoJmiJkt1nIvzf3AuQPEvopmJZQy-1iEWHzDjXRboV24o8TO5_V6uqNO3HEfs" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Chapters Section -->
+                <section class="space-y-32 mb-24" id="chapters">
+                    <!-- Chapter I -->
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="relative">
+                            <div
+                                class="bg-white dark:bg-slate-800 p-4 shadow-2xl rounded-sm rotated-photo-left border-8 border-white dark:border-slate-800 z-10 relative">
+                                <img class="w-full aspect-[3/4] object-cover rounded-sm"
+                                    data-alt="Iconic Hawa Mahal pink facade"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqrFuG7bYi4ZYkWhmLiUl2KYefGhYCDb0Tcz4aUMiwMabS_gYCpmwkV1OsraytpCY624nzHIng6FzkPX3aLpOXWGICbfopSmqq3VmDRvNQaXw6BLjsAVXf3JEmdMNWYazEN-fhWuVZznJQ8xR0JWdE8jb3Ox2J6DTxsBFmOtXAWPq0oKVqVZpql8ISwmkIB0nyjkqurD0CKoqVd993zt8FNxNgPkBtDxU2h5sKIAGlBY6AGvT3Tn8jZJ-oVfkDI69ID3gAHK34CtA" />
+                                <div
+                                    class="absolute -bottom-4 -right-4 bg-primary text-background-dark p-2 text-xs font-bold uppercase tracking-tighter">
+                                    Hawa Mahal, Jaipur</div>
+                            </div>
+                            <div class="absolute -top-10 -left-10 text-primary opacity-20 select-none">
+                                <span class="material-symbols-outlined text-9xl">auto_awesome</span>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <span class="text-primary font-bold tracking-widest uppercase">Chapter I</span>
+                            <h2 class="text-4xl font-black">The Pink City</h2>
+                            <p class="text-lg leading-relaxed opacity-90 italic font-medium">
+                                "The air in Jaipur smells of marigolds and history. Every wall in the old city whispers
+                                stories of Kachwaha Rajputs."
+                            </p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-primary/10 p-4 rounded-lg border-l-4 border-primary">
+                                    <h4 class="font-bold">City Palace</h4>
+                                    <p class="text-sm">A fusion of Mughal and Rajput style.</p>
+                                </div>
+                                <div class="bg-primary/10 p-4 rounded-lg border-l-4 border-primary">
+                                    <h4 class="font-bold">Jantar Mantar</h4>
+                                    <p class="text-sm">The world's largest stone sundial.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Chapter II -->
+                    <div class="grid lg:grid-cols-2 gap-12 items-center flex-row-reverse">
+                        <div class="space-y-6 order-2 lg:order-1">
+                            <span class="text-primary font-bold tracking-widest uppercase">Chapter II</span>
+                            <h2 class="text-4xl font-black">The Blue Labyrinth</h2>
+                            <p class="text-lg leading-relaxed opacity-90 italic font-medium">
+                                "Beneath the towering Mehrangarh Fort lies a sea of indigo. Jodhpur's blue alleys are a
+                                cool respite from the sun-drenched Thar."
+                            </p>
+                            <div class="space-y-4">
+                                <p class="text-sm border-b border-primary/20 pb-2">📍 Visit Mehrangarh Fort Museum</p>
+                                <p class="text-sm border-b border-primary/20 pb-2">📍 Evening tea at Toorji Ka Jhalra
+                                </p>
+                                <p class="text-sm border-b border-primary/20 pb-2">📍 Shopping at Sadar Market</p>
+                            </div>
+                        </div>
+                        <div class="relative order-1 lg:order-2">
+                            <div
+                                class="bg-white dark:bg-slate-800 p-4 shadow-2xl rounded-sm rotated-photo-right border-8 border-white dark:border-slate-800 z-10 relative">
+                                <img class="w-full aspect-[3/4] object-cover rounded-sm"
+                                    data-alt="Blue painted houses of Jodhpur city"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAlYOJzy8OCqL5uh25XhrAvZll-PBjpk7ljGcy6PTlUEXAIZQ6vZJ1_7xPSRVY1mYOp7JPce7hN3gVa8frZBZM8eF61_-9qZaM1QXCMKt--oI3e-QnIUfcHyjM1Vpd619LNOKetZMfF5jJ_OqJZZMO_Cq2e0JiOpIcTwmpw6MO1TO03Q7PrC5CT_ZpT27VNJoQZkbYhfeMxmhqHeSE4QITbaN34BvBVW_lsv5LVhhOT-ktVo2ByVdE6S5F4hpDoKYwjL5_uwFoi5I" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Chapter III -->
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="relative">
+                            <div
+                                class="bg-white dark:bg-slate-800 p-4 shadow-2xl rounded-sm rotated-photo-left border-8 border-white dark:border-slate-800 z-10 relative">
+                                <img class="w-full aspect-[3/4] object-cover rounded-sm"
+                                    data-alt="Sunset over the Thar desert dunes"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEq4nYbrD3skskscKlURhDYs3vtLo36RW3oGEcoNntVD5rJse2HEdLdV6qmYTRgq1u4t_L1ktNZb6kPZGWHzxY6doOxXa_bRd0kkGEvZXZud5Rc5AtgpTa2wAgOIY14J-iMbKM1htgm6ac6SfPiEiYFUYYqYFgnAOt9lfjntf59jRVl-t7jlVVsGF6KxOD1E992tUv2ZR3B7vvbvdYwWkKjYDo5vrYZ0A-KoK4SMrcb_hjk0K7rAwKVJEM6VhDVlx0_R5nefzGGuk" />
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <span class="text-primary font-bold tracking-widest uppercase">Chapter III</span>
+                            <h2 class="text-4xl font-black">The Golden Mirage</h2>
+                            <p class="text-lg leading-relaxed opacity-90 italic font-medium">
+                                "As the sun dips below the Sam Sand Dunes, the desert turns into liquid gold. Jaisalmer
+                                isn't just a city; it's a living fort made of sand and light."
+                            </p>
+                            <div class="bg-background-dark text-primary p-6 rounded-xl royal-border shadow-2xl">
+                                <h4 class="text-xl font-bold mb-2">Traveler's Tip</h4>
+                                <p class="text-white/80 text-sm">Always opt for a camel safari that includes an
+                                    overnight camp under the stars. The sky in the desert is unlike anything you've ever
+                                    seen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Cultural Whispers -->
+                <section class="mb-24" id="notes">
+                    <div class="parchment-texture p-10 rounded-2xl border-4 border-primary/30 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <span class="material-symbols-outlined text-9xl">music_note</span>
+                        </div>
+                        <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">edit_note</span> Cultural Whispers
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-12">
+                            <div class="space-y-4">
+                                <h3
+                                    class="text-xl font-bold text-primary underline decoration-2 underline-offset-4 mb-4">
+                                    The Flavors</h3>
+                                <div class="bg-white/40 dark:bg-black/20 p-4 rounded-lg">
+                                    <p class="font-bold">Dal Baati Churma</p>
+                                    <p class="text-sm italic opacity-80">"The quintessential Rajasthani meal. Hard wheat
+                                        rolls baked over coal, served with spicy lentils and plenty of ghee."</p>
+                                </div>
+                                <div class="bg-white/40 dark:bg-black/20 p-4 rounded-lg">
+                                    <p class="font-bold">Laal Maas</p>
+                                    <p class="text-sm italic opacity-80">"Fire in a bowl. Mutton cooked with Mathania
+                                        chillies. Not for the faint of heart, but absolutely essential."</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <h3
+                                    class="text-xl font-bold text-primary underline decoration-2 underline-offset-4 mb-4">
+                                    The Rhythms</h3>
+                                <div class="bg-white/40 dark:bg-black/20 p-4 rounded-lg">
+                                    <p class="font-bold">Manganiyar Folk Music</p>
+                                    <p class="text-sm italic opacity-80">"The haunting sound of the Kamaicha echoing in
+                                        the Jaisalmer Fort. Their voices carry the weight of centuries."</p>
+                                </div>
+                                <div class="bg-white/40 dark:bg-black/20 p-4 rounded-lg">
+                                    <p class="font-bold">Kalbelia Dance</p>
+                                    <p class="text-sm italic opacity-80">"The snake charmer tribe's dance. Fluid,
+                                        hypnotic movements that mimic a cobra, accompanied by the beat of the dholak."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <!-- Footer -->
+            <footer class="bg-background-dark text-white/60 py-12 px-6 text-center border-t border-primary/10">
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="text-primary mb-4">
+                        <span class="material-symbols-outlined text-5xl">castle</span>
+                    </div>
+                    <p class="text-xl font-display text-white italic">"Padharo Mhare Desh"</p>
+                    <p class="text-sm">Welcome to our land. A digital scrapbook of Rajasthan's royal heritage.</p>
+                    <div class="flex justify-center gap-6 mt-8">
+                        <a class="hover:text-primary" href="#"><span class="material-symbols-outlined">public</span></a>
+                        <a class="hover:text-primary" href="#"><span class="material-symbols-outlined">camera</span></a>
+                        <a class="hover:text-primary" href="#"><span class="material-symbols-outlined">mail</span></a>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest mt-8">© 2024 Rajasthan Chronicles • All Rights
+                        Reserved</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

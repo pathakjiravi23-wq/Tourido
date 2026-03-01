@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#16169c",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111121",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <title>Tourido - Roadmap Planner</title>
+    <style>
+        .roadmap-path {
+            stroke-dasharray: 12;
+            stroke-linecap: round;
+        }
+
+        .canvas-bg {
+            background-image: radial-gradient(circle, #16169c10 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header
+        class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <div class="bg-primary text-white p-2 rounded-lg">
+                        <span class="material-symbols-outlined block">explore</span>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tight text-primary">Tourido</h1>
+                </div>
+                <div class="h-6 w-px bg-primary/20 hidden md:block"></div>
+                <div class="hidden md:flex flex-col">
+                    <h2 class="text-sm font-bold leading-none">Amalfi Coast Adventure</h2>
+                    <p class="text-xs text-slate-500 mt-1">July 12 - July 19, 2024</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex -space-x-2 mr-4">
+                    <img alt="Sarah" class="w-8 h-8 rounded-full border-2 border-white dark:border-background-dark"
+                        data-alt="Avatar of user Sarah"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVw38fKsdsx69iLkIBxIlEInXVjpjbPO9GcvaR11Bw5TiCMG7Vq4UtcTTPGGeVzffXss5ecOvTKLkeOswdzaexajoPZRPwIHcVWvS5uMM8J6r2BhWVFfTMGe3GjAmPBJ8o9nhsFzOpbfZDJO79DkndaWN9YF3bz_JoX2a8W6G1TNXcDupLSvTo4WmBx_h3A-2Iyp_L4f-zr8PuVqVg0BuhbQCzeyU_oJxIy1TNN2sLDdV2JWrYf8ibvvYWd9GE6R04IBa5h2Am5OM" />
+                    <img alt="Mike" class="w-8 h-8 rounded-full border-2 border-white dark:border-background-dark"
+                        data-alt="Avatar of user Mike"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCna-3xxQGuBpUXmubh_pV5_w77A2fwGMdFrueHNLliU-b6261yw6UsS-m1Oql9Y52yFReUMXd2sNU5tGPWGTlrIND7RFT-xGbpMryxwdzecFtM7jwvg7tKL9V73Zi63FyiK8fcNE_O5NAmmczZ0sfSHR6Op7qF6AmOpyCGcz6-opnNKA5MwkayO7NeR9Bk2_kO6MIDuEzkv1ZopgvoUKs-nEcCBUA7ohV0Fpw8EdbAX2diCZ4yI5jbPc6OgRXXrp8UAMIjZDwLo-M" />
+                    <div
+                        class="w-8 h-8 rounded-full border-2 border-white dark:border-background-dark bg-primary/10 flex items-center justify-center text-[10px] font-bold text-primary">
+                        +3</div>
+                </div>
+                <button class="bg-primary/10 hover:bg-primary/20 text-primary p-2 rounded-lg transition-colors">
+                    <span class="material-symbols-outlined block">share</span>
+                </button>
+                <button
+                    class="bg-primary text-white px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                    <span class="material-symbols-outlined text-sm">download_for_offline</span>
+                    Export PDF
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="relative min-h-[calc(100vh-80px)] overflow-hidden canvas-bg">
+        <!-- Background Decorations -->
+        <div class="absolute top-20 left-10 opacity-20 pointer-events-none">
+            <span class="material-symbols-outlined text-8xl text-primary">cloud</span>
+        </div>
+        <div class="absolute bottom-40 right-20 opacity-20 pointer-events-none">
+            <span class="material-symbols-outlined text-9xl text-primary">landscape</span>
+        </div>
+        <div class="absolute top-1/2 left-1/4 opacity-10 pointer-events-none">
+            <span class="material-symbols-outlined text-[200px] text-primary">explore</span>
+        </div>
+        <!-- The Roadmap Canvas -->
+        <div class="relative max-w-5xl mx-auto py-20 px-4">
+            <!-- SVG Zig Zag Path (Desktop visualization) -->
+            <svg class="absolute top-0 left-0 w-full h-full pointer-events-none hidden md:block" fill="none"
+                viewbox="0 0 1000 1200" xmlns="http://www.w3.org/2000/svg">
+                <path class="roadmap-path"
+                    d="M250 100 C 600 100, 800 300, 800 450 C 800 600, 200 600, 200 750 C 200 900, 600 1100, 850 1100"
+                    stroke="#16169c" stroke-dasharray="12 12" stroke-width="4"></path>
+                <!-- Moving Car Decoration -->
+                <g transform="translate(680, 280) rotate(15)">
+                    <rect fill="#16169c" height="20" rx="4" width="40"></rect>
+                    <rect fill="white" fill-opacity="0.3" height="12" rx="2" width="10" x="25" y="4"></rect>
+                    <circle cx="8" cy="20" fill="#000" r="4"></circle>
+                    <circle cx="32" cy="20" fill="#000" r="4"></circle>
+                </g>
+            </svg>
+            <!-- Itinerary Nodes -->
+            <div class="flex flex-col gap-32 relative">
+                <!-- Day 1: Start -->
+                <div class="flex flex-col md:flex-row items-center md:justify-start gap-8 group">
+                    <div class="relative z-10">
+                        <div
+                            class="w-20 h-20 bg-primary text-white rounded-2xl flex flex-col items-center justify-center shadow-2xl group-hover:scale-110 transition-transform cursor-pointer">
+                            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Day</span>
+                            <span class="text-3xl font-black">01</span>
+                        </div>
+                        <div
+                            class="absolute -top-3 -right-3 bg-green-500 w-8 h-8 rounded-full border-4 border-white dark:border-background-dark flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-xs">check</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-xl shadow-primary/5 border border-primary/5 max-w-xs w-full">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="material-symbols-outlined text-primary">location_city</span>
+                            <h3 class="font-bold text-lg">Naples Arrival</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4 line-clamp-2">Check-in at the Grand Hotel Vesuvio and
+                            explore the historic Spaccanapoli district.</p>
+                        <div class="flex items-center justify-between text-xs font-medium text-primary">
+                            <span>09:30 AM</span>
+                            <span class="bg-primary/10 px-2 py-1 rounded">Private Transfer</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Day 2 -->
+                <div class="flex flex-col md:flex-row items-center md:justify-end gap-8 group">
+                    <div
+                        class="order-2 md:order-1 bg-white dark:bg-slate-900 p-6 rounded-xl shadow-xl shadow-primary/5 border border-primary/5 max-w-xs w-full">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="material-symbols-outlined text-primary">terrain</span>
+                            <h3 class="font-bold text-lg">Path of the Gods</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4 line-clamp-2">A breathtaking hike from Bomerano to Nocelle
+                            with stunning coastal panoramas.</p>
+                        <div class="flex items-center justify-between text-xs font-medium text-primary">
+                            <span>08:00 AM</span>
+                            <span class="bg-primary/10 px-2 py-1 rounded">Hiking Tour</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 order-1 md:order-2">
+                        <div
+                            class="w-20 h-20 bg-primary text-white rounded-2xl flex flex-col items-center justify-center shadow-2xl group-hover:scale-110 transition-transform cursor-pointer">
+                            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Day</span>
+                            <span class="text-3xl font-black">02</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Day 3 -->
+                <div class="flex flex-col md:flex-row items-center md:justify-start gap-8 group">
+                    <div class="relative z-10">
+                        <div
+                            class="w-20 h-20 bg-primary text-white rounded-2xl flex flex-col items-center justify-center shadow-2xl group-hover:scale-110 transition-transform cursor-pointer">
+                            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Day</span>
+                            <span class="text-3xl font-black">03</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-xl shadow-primary/5 border border-primary/5 max-w-xs w-full">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="material-symbols-outlined text-primary">beach_access</span>
+                            <h3 class="font-bold text-lg">Positano Bliss</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4 line-clamp-2">Lounge at Spiaggia Grande followed by a
+                            lemon sorbet tasting at a local cafe.</p>
+                        <div class="flex items-center justify-between text-xs font-medium text-primary">
+                            <span>11:00 AM</span>
+                            <span class="bg-primary/10 px-2 py-1 rounded">Relaxation</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Transit Step (Car Icon) -->
+                <div
+                    class="absolute top-[450px] right-1/4 hidden md:flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-full border border-primary/10 shadow-sm animate-bounce">
+                    <span class="material-symbols-outlined text-primary text-sm">directions_car</span>
+                    <span class="text-[10px] font-bold text-slate-400">Heading to Amalfi...</span>
+                </div>
+                <!-- Day 4 -->
+                <div class="flex flex-col md:flex-row items-center md:justify-end gap-8 group">
+                    <div
+                        class="order-2 md:order-1 bg-white dark:bg-slate-900 p-6 rounded-xl shadow-xl shadow-primary/5 border border-primary/5 max-w-xs w-full">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="material-symbols-outlined text-primary">sailing</span>
+                            <h3 class="font-bold text-lg">Capri Boat Tour</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4 line-clamp-2">Full-day private boat excursion around the
+                            island of Capri and Blue Grotto.</p>
+                        <div class="flex items-center justify-between text-xs font-medium text-primary">
+                            <span>10:00 AM</span>
+                            <span class="bg-primary/10 px-2 py-1 rounded">Boat Trip</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 order-1 md:order-2">
+                        <div
+                            class="w-20 h-20 bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 rounded-2xl flex flex-col items-center justify-center shadow-lg group-hover:scale-110 transition-transform cursor-pointer">
+                            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Day</span>
+                            <span class="text-3xl font-black">04</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add New Day Button -->
+                <div class="flex justify-center mt-12">
+                    <button class="group flex flex-col items-center gap-4">
+                        <div
+                            class="w-16 h-16 rounded-full border-2 border-dashed border-primary/30 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/5 transition-all">
+                            <span class="material-symbols-outlined text-primary text-3xl">add_circle</span>
+                        </div>
+                        <span class="text-sm font-bold text-primary">Add another stop</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Floating Action Sidebar -->
+    <div class="fixed right-6 bottom-6 flex flex-col gap-3 z-50">
+        <button
+            class="w-12 h-12 bg-white dark:bg-slate-900 border border-primary/10 rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary">map</span>
+        </button>
+        <button
+            class="w-12 h-12 bg-white dark:bg-slate-900 border border-primary/10 rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary">chat_bubble</span>
+        </button>
+        <button
+            class="w-14 h-14 bg-primary text-white rounded-full shadow-xl flex items-center justify-center hover:scale-110 transition-transform ring-4 ring-primary/20">
+            <span class="material-symbols-outlined text-2xl">magic_button</span>
+        </button>
+    </div>
+    <!-- Bottom Info Bar -->
+    <div
+        class="fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-background-dark/95 border-t border-primary/10 px-8 py-3 backdrop-blur-sm z-40 hidden md:block">
+        <div class="max-w-7xl mx-auto flex items-center justify-between text-sm">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-sm">event</span>
+                    <span class="font-semibold">7 Days Total</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-sm">payments</span>
+                    <span class="font-semibold">Budget: $2,450 / $3,000</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-sm">distance</span>
+                    <span class="font-semibold">120 km Traveled</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-slate-400 italic">
+                <span class="material-symbols-outlined text-xs">sync</span>
+                Auto-saved at 14:23
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

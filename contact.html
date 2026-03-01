@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Contact Tourido | Luxury Travel Concierge</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#16169c",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111121",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+        <link rel="stylesheet" href="global.css">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+    <!-- Top Navigation Bar -->
+    <div id="navbar"></div>
+    <script src="./js/main.js"></script>
+    <main>
+        <!-- Hero Section -->
+        <section class="relative w-full h-[400px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-slate-900/40 z-10"></div>
+            <img alt="Luxury Travel Hero" class="absolute inset-0 w-full h-full object-cover"
+                data-alt="A private yacht sailing in turquoise Mediterranean waters"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEU0pdIbFA_DmSs4fskVx0rfd70V7uk-1dexFnopglEO_xJWy3Lxtjomxb0ru9JIZKytsSRbnNKuzQqzKEgBIdcP5er8Tue96FjenwwVQ2OT_9jGd4-ggmEuHzPWC5lbReTNVqgl0Z6evZvovsPCxgbhWst0cZ4B3nAkDI824tpEIHP6VNn_-0O2JMc4LndqkSo99C0XW3DF8fAmL9rtgmwnwOUzeGUjsKuFdWBnsodg3MKtLycX_ky6g7-dHcmSBS2DzMF90hT2Q" />
+            <div class="relative z-20 text-center px-6">
+                <h1 class="text-white text-5xl md:text-6xl font-extrabold leading-tight tracking-tight mb-4">
+                    Get in Touch
+                </h1>
+                <p class="text-white/90 text-lg md:text-xl max-w-2xl mx-auto font-medium">
+                    Our travel experts are ready to craft your perfect itinerary. Reach out to us today for a bespoke
+                    experience.
+                </p>
+            </div>
+        </section>
+        <!-- Contact Content Grid -->
+        <section class="max-w-7xl mx-auto px-6 -mt-20 relative z-30 pb-20">
+            <div
+                class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-slate-200/50 dark:border-slate-800/50">
+                <!-- Contact Form Section -->
+                <div class="flex-1 p-8 md:p-12">
+                    <h3 class="text-2xl font-bold mb-8 text-slate-900 dark:text-white flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">send</span>
+                        Send us a message
+                    </h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Full
+                                    Name</label>
+                                <input name="name"
+                                    class="w-full h-14 rounded-xl border-slate-200 dark:border-slate-700 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-primary text-base px-4"
+                                    placeholder="John Doe" type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Professional
+                                    Email</label>
+                                <input name="email"
+                                    class="w-full h-14 rounded-xl border-slate-200 dark:border-slate-700 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-primary text-base px-4"
+                                    placeholder="john@luxurytravel.com" type="email" />
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Phone
+                                    Number</label>
+                                <input name="phone"
+                                    class="w-full h-14 rounded-xl border-slate-200 dark:border-slate-700 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-primary text-base px-4"
+                                    placeholder="9182821245" type="tel" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Subject</label>
+                                <select name="subject"
+                                    class="w-full h-14 rounded-xl border-slate-200 dark:border-slate-700 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-primary text-base px-4">
+                                    <option>Booking Inquiry</option>
+                                    <option>Corporate Retreats</option>
+                                    <option>Concierge Service</option>
+                                    <option>Partnerships</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Message / Query
+                                Box</label>
+                            <textarea name="message"
+                                class="w-full rounded-xl border-slate-200 dark:border-slate-700 bg-background-light dark:bg-slate-800 focus:border-primary focus:ring-primary text-base p-4"
+                                placeholder="Tell us about your dream destination..." rows="5"></textarea>
+                        </div>
+                        <button
+                            class="w-full md:w-auto min-w-[200px] h-14 bg-primary text-white rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-[0.98]"
+                            type="submit">
+                            Send Inquiry
+                        </button>
+                    </form>
+                </div>
+                <!-- Info Sidebar Section -->
+                <div class="w-full lg:w-96 bg-primary p-8 md:p-12 text-white flex flex-col justify-between">
+                    <div class="space-y-10">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                            <p class="text-white/80 font-medium">Have specific questions? Reach out directly to our
+                                London headquarters.</p>
+                        </div>
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-4">
+                                <div class="size-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-lg">Office Address</p>
+                                    <p class="text-white/80 leading-relaxed">123 Luxury Way, Mayfair<br />London, W1K
+                                        5TY, UK</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="size-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined">call</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-lg">Phone Number</p>
+                                    <p class="text-white/80">+44 20 7946 0000</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="size-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined">mail</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-lg">Email Address</p>
+                                    <p class="text-white/80">concierge@tourido.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 lg:mt-0">
+                        <p class="font-bold mb-4">Follow Our Journey</p>
+                        <div class="flex gap-4">
+                            <a class="size-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+                                href="#">
+                                <svg class="size-5" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z">
+                                    </path>
+                                </svg>
+                            </a>
+                            <a class="size-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+                                href="#">
+                                <svg class="size-5" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z">
+                                    </path>
+                                </svg>
+                            </a>
+                            <a class="size-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+                                href="#">
+                                <svg class="size-5" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Map Section / Location Placeholder -->
+        <section class="max-w-7xl mx-auto px-6 mb-20">
+            <div
+                class="relative h-[450px] w-full rounded-xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-800">
+                <img alt="Office Location Map" class="w-full h-full object-cover grayscale opacity-80"
+                    data-alt="Monochrome street map of central London Mayfair district" data-location="London, Mayfair"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgtRPchRICB6lxr2clolNMRwU_UOAQP8bSsiJY7BQjZ8P7AN7D844OrgJv6O8aU4xyxksszTqK-3oGSmQnMn14s2wv-qbbH3fqUHfHBUC-UxIUuBKvyBr3g1l0PjUA606_pEVSC9zNPP8Y-a9XdtECNfcbxniBp5bJpuKv_GEaU-FNugCu7BkZndd5pz4peHqmRkQ42gTFnxs3mzyUuNkvCpNW0o3HHLF0JML7-Y9OuFeQb47uBCp22Ci6gDSCtOZaNvSMeBiBAAo" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+                <div class="absolute bottom-8 left-8 bg-white dark:bg-slate-900 p-6 rounded-lg shadow-xl max-w-xs">
+                    <h4 class="font-bold text-lg mb-1">Our London HQ</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-3">Drop by for a coffee and discuss your
+                        next private expedition.</p>
+                    <a class="text-primary font-bold text-sm flex items-center gap-2" href="#">
+                        Get Directions <span class="material-symbols-outlined text-sm">open_in_new</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2 text-primary">
+                        <div class="size-8 bg-primary text-white rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">travel_explore</span>
+                        </div>
+                        <h2 class="text-slate-900 dark:text-white text-xl font-extrabold tracking-tight">Tourido</h2>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Defining the pinnacle of luxury travel. We curate bespoke journeys that stay with you forever.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-slate-900 dark:text-white uppercase tracking-wider text-xs">Quick
+                        Links</h4>
+                    <ul class="space-y-4 text-sm font-medium text-slate-500 dark:text-slate-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Destinations</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Experiences</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Private Jets</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-slate-900 dark:text-white uppercase tracking-wider text-xs">Legal
+                    </h4>
+                    <ul class="space-y-4 text-sm font-medium text-slate-500 dark:text-slate-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Cookie Settings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-slate-900 dark:text-white uppercase tracking-wider text-xs">
+                        Newsletter</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Subscribe for exclusive travel insights.
+                    </p>
+                    <div class="flex gap-2">
+                        <input
+                            class="bg-background-light dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg flex-1 h-11 px-4 text-sm"
+                            placeholder="Your email" type="email" />
+                        <button class="bg-primary text-white px-4 rounded-lg hover:opacity-90 transition-opacity">
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-slate-100 dark:border-slate-900 text-center">
+                <p class="text-sm text-slate-400">© 2024 Tourido Luxury Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script id="form-script">
+        const form = document.getElementById("contact-form");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const data = {
+                name: form.name.value,
+                email: form.email.value,
+                phone: form.phone.value,
+                subject: form.subject.value,
+                message: form.message.value
+            };
+
+            try {
+                const res = await fetch("https://script.google.com/macros/s/AKfycbwnCfqVI35TUYuwA730_1EIPWRy4nE0yiFVMwvEM7sozHOURTCiScY-pst4KXwrVlU_vA/exec", {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.text();
+                console.log(result);
+
+                alert("Submitted successfully");
+                form.reset();
+
+            } catch (err) {
+                console.error(err);
+                alert("Error submitting form");
+            }
+        });
+    </script>
+</body>
+
+</html>
