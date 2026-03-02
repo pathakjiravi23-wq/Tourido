@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html class="light" lang="en">
 
 <head>
     <meta charset="utf-8" />
@@ -21,6 +22,7 @@
                 extend: {
                     colors: {
                         "primary": "#16169c",
+                        "primary2": "#111827",
                         "background-light": "#f6f6f8",
                         "background-dark": "#111121",
                     },
@@ -37,65 +39,577 @@
             },
         }
     </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(22, 22, 156, 0.08);
+        }
+
+        .perspective-card {
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .perspective-card:hover {
+            transform: perspective(1000px) rotateY(0deg) translateY(-10px);
+        }
+
+        .masonry {
+            column-count: 2;
+            column-gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .masonry {
+                column-count: 3;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+    </style>
     <link rel="stylesheet" href="global.css">
 </head>
 
-<body>
-    <div id="navabr"></div>
-
-
-    <section class="max-w-[95%] mx-auto px-3 py-6">
-
-        <div class="flex flex-col md:flex-row 
-                    md:h-[450px] 
-                    rounded-xl 
-                    p-3 md:p-4  gap-4">
-            <!-- LEFT: VIDEO -->
-            <div class="w-full md:w-1/2">
-                <div class="w-full aspect-video md:h-full">
-                    <iframe class="w-full h-full rounded-xl"
-                        src="https://www.youtube.com/embed/23atyf76eYQ?controls=1&rel=0&modestbranding=1"
-                        title="YouTube video" frameborder="0" allowfullscreen>
-                    </iframe>
-                </div>
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+    <!-- Navigation -->
+    <div id="navbar"></div>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 px-4 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-transparent via-background-light/40 to-background-light z-10">
             </div>
-
-            <!-- RIGHT: DESCRIPTION -->
-            <div class="w-full md:w-1/2 flex flex-col justify-between px-2 md:px-4">
-
-                <div class="overflow-visible md:overflow-y-auto relative">
-
-                    <h2 class="text-lg md:text-xl font-semibold mb-2 md:mb-3 text-primary">
-                        Char Dham Yatra
-                    </h2>
-
-                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm mb-3">
-                        A sacred Himalayan journey covering Yamunotri, Gangotri, Kedarnath,
-                        and Badrinath. A blend of spirituality, nature, and adventure.
-                    </p>
-
-                    <!-- Highlights -->
-                    <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-1 md:space-y-2">
-                        <li>✔️ 4 sacred temples</li>
-                        <li>✔️ Himalayan routes</li>
-                        <li>✔️ Spiritual + adventure</li>
-                        <li>✔️ May – October</li>
-                    </ul>
-                </div>
-
-                <!-- Extra Info -->
-                <div class="mt-3 md:mt-4 text-xs text-gray-500 dark:text-gray-400">
-                    <p>📍 Uttarakhand, India</p>
-                    <p>⏱ 10–12 days</p>
-                </div>
-
-            </div>
-
+            <img alt="" class="w-full h-full object-cover scale-105"
+                data-alt="Scenic mountain landscape with morning mist and 3D depth"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX5CaqFOOOFRHQlS3RXP_KCAXhwmlNOOa1cmBYTOI5uyCelvDac49LDotvQpC_0G5aBUJUZBBMj--gxK53EyyXATJd6gV4wDJs4SYFmcdjP-wZqZk0b90_K2KR-2jR--LPdngZ_OKhlXhTszRLeA72CYC7vFqpdUzoIEAaIew4c_73wot1WGT5Q9B2rwAw6o2sprH0WXqpR_k_favwxfkScmsFHBUJAh6rFmO0Zuq8F7LvFbDfVgya0Rnh5yx4bL2h-NgcUt2RUXE" />
         </div>
-
+        <div class="relative z-20 max-w-4xl text-center">
+            <span
+                class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-xs font-bold tracking-widest uppercase mb-6 border border-primary/20">Luxury
+                Travel Reimagined</span>
+            <h1 class="text-5xl md:text-8xl font-black text-slate-900 leading-[1.1] mb-8 tracking-tight">
+                Explore the <span class="text-primary italic">World</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Experience bespoke journeys curated for the discerning traveler.
+                From hidden gems to iconic landmarks, your luxury escape starts here.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button
+                    class="bg-primary text-white px-10 py-4 rounded-xl font-bold text-lg shadow-2xl shadow-primary/40 hover:-translate-y-1 transition-all flex items-center gap-2">
+                    Start Exploring <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+                <button
+                    class="glass-card px-10 py-4 rounded-xl font-bold text-lg hover:bg-white/80 transition-all text-slate-800">
+                    Watch Film
+                </button>
+            </div>
+        </div>
     </section>
+    <!-- Featured Carousel (3D Cards) -->
+    <section class="py-24 px-6 bg-white overflow-hidden" id="destinations">
+        <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Top Destinations</h2>
+                <p class="text-slate-500 max-w-md">Voted by our community as the most immersive experiences for 2024.</p>
+            </div>
+            <div class="flex gap-4">
+                <button id="prev-btn"
+                    class="size-12 rounded-full border border-slate-200 flex items-center justify-center hover:bg-primary hover:text-white transition-all active:scale-95">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <button id="next-btn"
+                    class="size-12 rounded-full bg-primary text-white flex items-center justify-center hover:scale-110 transition-all active:scale-95">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+            </div>
+        </div>
+            <div  id="dest-slider" class="flex gap-6 md:gap-8 overflow-x-auto pb-12 snap-x snap-mandatory no-scrollbar scroll-smooth">
+                <!-- Card 1 -->
+                <div
+                   class="min-w-[calc(100vw-48px)] md:min-w-[400px] aspect-[3/4] rounded-3xl overflow-hidden relative group transform-gpu transition-all duration-500 snap-center shadow-xl shadow-primary/5">
+                    <img alt=""
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        data-alt="Aerial view of Maldives turquoise water villas"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR3gggW8-g_fchDbB6IiuWEN51K-j8gUN0_c2Od060dGIQ8FtEL4hZtREe33c1qFphm8IVBj_TJ4bYVHqUoWe68RuhMEvlOtStpMgFMlsBVh7CzCKtscDkwzTpW51ZEJhXW2J5HgmaFmM0mF_Y3AY4WqM650ouVci7-2oJGeO7IqOHiF4GuzgXavWUpoxjKBJlzdWSd6PZthllGkTbbHp92MiX3bJjIqk7v0BJuhL3CLk8VJX27FWrEfCchJrlZHDbOUumcTISyV4" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <span
+                            class="text-primary bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold mb-3 inline-block">Tropical
+                            Paradise</span>
+                        <h3 class="text-white text-3xl font-bold mb-2">Maldives</h3>
+                        <p class="text-white/70 text-sm mb-6">Experience the ultimate overwater luxury.</p>
+                        <button
+                            class="w-full py-3 bg-white/20 backdrop-blur-md border border-white/30 rounded-xl text-white font-bold hover:bg-white hover:text-primary transition-all">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div
+                    class="min-w-[calc(100vw-48px)] md:min-w-[400px] aspect-[3/4] rounded-3xl overflow-hidden relative group transform-gpu transition-all duration-500 snap-center shadow-xl shadow-primary/5">
+                    <img alt=""
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        data-alt="Snow capped Swiss Alps landscape"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIiDvvUnGbeYoz1ebS-vhkXmcP9lj0H8xz9dZgXSb4SmkL23d27vvBF0py2CKXt4QjJfL4lMvFhmD62VcznHOjFY00Z6TirMsOQFfDkqfcpXWZxRKbpsgm99PyATQyKiDAjOVtD8g1v92xjtiD3aruYfwI0yhKpNQl0rNf9sWFkjkji8RhSZvJzitMHf-skLl5XwWlec60NEmCW7Xu99JZOoqBx1zLnQMfPpYSu6NIZXlRhXOxyuJWVMCyxUM73_gRLy3VhfpPJdQ" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <span
+                            class="text-primary bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold mb-3 inline-block">Winter
+                            Wonderland</span>
+                        <h3 class="text-white text-3xl font-bold mb-2">Swiss Alps</h3>
+                        <p class="text-white/70 text-sm mb-6">Adventure meets serenity in the mountains.</p>
+                        <button
+                            class="w-full py-3 bg-white/20 backdrop-blur-md border border-white/30 rounded-xl text-white font-bold hover:bg-white hover:text-primary transition-all">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div
+                    class="min-w-[calc(100vw-48px)] md:min-w-[400px] aspect-[3/4] rounded-3xl overflow-hidden relative group transform-gpu transition-all duration-500 snap-center shadow-xl shadow-primary/5">
+                    <img alt=""
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        data-alt="The Hawa Mahal palace in Rajasthan"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2-LgfTNdM_HLLehggiN63tYKz-lNdTrtsCDn4OO9t3v-Q-tBUh7boc3YeBAuslF9RipbR5yh1aPRck9FFttIDGi4rnytjy3eU3cfMataihFCgTux0KYob15LJJ65KPx-lS11J-uCqjveTfIeJtXKaU-Ird3i8ozA1cQXsyKq5OAR0ASBUIPTBN4L7s9SFlftELFV-zri1rkKSM-Um3oh6nhP4F5AlvuDJC-n8ilHEoN4T2mYbxIc9fZsfUEiRpXeVWUqg5vL0N3Q" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <span
+                            class="text-primary bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold mb-3 inline-block">Cultural
+                            Heritage</span>
+                        <h3 class="text-white text-3xl font-bold mb-2">Rajasthan</h3>
+                        <p class="text-white/70 text-sm mb-6">Explore the land of kings and palaces.</p>
+                        <button
+                            class="w-full py-3 bg-white/20 backdrop-blur-md border border-white/30 rounded-xl text-white font-bold hover:bg-white hover:text-primary transition-all">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Trip Cards (Glassmorphism) -->
+    <section class="py-24 px-6 bg-background-light" id="trips">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Curated Journeys</h2>
+            <p class="text-slate-500 max-w-2xl mx-auto">Hand-picked itineraries designed for relaxation and discovery.
+            </p>
+        </div>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Trip 1 -->
+            <div class="group relative glass-card p-4 rounded-3xl transition-all duration-500 hover:-translate-y-4">
+                <div class="aspect-video rounded-2xl overflow-hidden mb-6 relative">
+                    <img alt=""
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        data-alt="Foggy mountain views of Manali"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmiMJFXxdGDfR3ts3YsRB3UUA1JlBazPcBd9Gu2wwoIS4_Wz5FLfVjU8isPmoRsaC9uI1TXAdDnYpFcoxuHWX5RRwGPh9Z7v-r6HVg82_gk9dbprM-1tFz0w0EcmBu_QZ0HfUIqTiuUg1iQVwcQNTBvAwDFQx0rpvLI9vjW5ehqa5IdmPoCfzFmwKXcr4di_Bs8TpscJqR9ouvZzRf8RdCnsDja1r_92yuNvdVkNwUZRIYYPoL4osu6O5EUU3uf5EXhDRhlvZtbAM" />
+                    <div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">5
+                        Days</div>
+                </div>
+                <div class="px-2">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Manali Peaks</h3>
+                    <div class="flex items-center gap-2 text-slate-500 mb-4 text-sm">
+                        <span class="material-symbols-outlined text-sm">calendar_month</span>
+                        <span>5 Days / 4 Nights</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-6">
+                        <p class="text-3xl font-black text-primary">$499<span
+                                class="text-xs text-slate-400 font-normal"> / person</span></p>
+                        <a href="char_dham.html">
+                            <button class="text-primary font-bold flex items-center gap-2 group">
+                                <span class="material-symbols-outlined 
+                                     transition-all duration-300 
+                                     group-hover:translate-x-2 
+                                     group-hover:rotate-[-45deg]">
+                                    arrow_forward
+                                </span>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Trip 2 -->
+            <div class="group relative glass-card p-4 rounded-3xl transition-all duration-500 hover:-translate-y-4">
+                <div class="aspect-video rounded-2xl overflow-hidden mb-6 relative">
+                    <img alt=""
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        data-alt="Eiffel Tower at sunset in Paris"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZx-2CGIAGVByJN_q93Gm3D3_2fW4HYZ87k21xK1423T93u-neKygBzk7We1raHNjt-bauiWKMcM_COnrvyw7_HviKQoYCcSdqcO3Q4nqIOTgrUroNDdpblCEr_FivCWDod0BCnxyH9LboIHbiztqf103m-EAKgh8NxmlJD09VlhGQtChkcc0yApJAbfp2O4wnQ9bN0Rw11SDXvdH6UAjINd_1YDbCVL31HKefN0s3ZsWosK3nQPSJoIWPo_6oQeqN6FVBw8K6yl8" />
+                    <div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">7
+                        Days</div>
+                </div>
+                <div class="px-2">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Paris Romance</h3>
+                    <div class="flex items-center gap-2 text-slate-500 mb-4 text-sm">
+                        <span class="material-symbols-outlined text-sm">calendar_month</span>
+                        <span>7 Days / 6 Nights</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-6">
+                        <p class="text-3xl font-black text-primary">$1,200<span
+                                class="text-xs text-slate-400 font-normal"> / person</span></p>
+                        <a href="rajashthan.html">
+                            <button class="text-primary font-bold flex items-center gap-2 group">
+                                <span class="material-symbols-outlined 
+                                                             transition-all duration-300 
+                                                             group-hover:translate-x-2 
+                                                             group-hover:rotate-[-45deg]">
+                                    arrow_forward
+                                </span>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Trip 3 -->
+            <div class="group relative glass-card p-4 rounded-3xl transition-all duration-500 hover:-translate-y-4">
+                <div class="aspect-video rounded-2xl overflow-hidden mb-6 relative">
+                    <img alt=""
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        data-alt="Scenic beach view in Goa with palm trees"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY08CZWaNMhCcHE7cRkKqJ5g8sH5L_1p1xzDJpveTgv4Ni6r0wlI2WgX-fLmDAMyGUZWBT4_swsCF3H-L45tb_46MLnIURQMtjek0b7nFlKv-FubPKKVN6pzzdzuISswZORYx7ubG0Faw_ftYplpBWoQPUjmCQIPqhiU93vdPiuYuXZPbjjkv2ggeKQayflm6TPyULvt1PPoGAllJ0ABQjpyOcxn804r-FdMqb65NdtKxh8gN8_bnoq2Q7s93W6DwDtLqzBjFD0O8" />
+                    <div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">3
+                        Days</div>
+                </div>
+                <div class="px-2">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Goa Shores</h3>
+                    <div class="flex items-center gap-2 text-slate-500 mb-4 text-sm">
+                        <span class="material-symbols-outlined text-sm">calendar_month</span>
+                        <span>3 Days / 2 Nights</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-6">
+                        <p class="text-3xl font-black text-primary">$250<span
+                                class="text-xs text-slate-400 font-normal"> / person</span></p>
+                        <a href="kerala.html">
+                            <button class="text-primary font-bold flex items-center gap-2 group">
+                                <span class="material-symbols-outlined 
+                                     transition-all duration-300 
+                                     group-hover:translate-x-2 
+                                     group-hover:rotate-[-45deg]">
+                                    arrow_forward
+                                </span>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Trip 4 -->
+            <div class="group relative glass-card p-4 rounded-3xl transition-all duration-500 hover:-translate-y-4">
+                <div class="aspect-video rounded-2xl overflow-hidden mb-6 relative">
+                    <img alt=""
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        data-alt="Scenic beach view in Goa with palm trees"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY08CZWaNMhCcHE7cRkKqJ5g8sH5L_1p1xzDJpveTgv4Ni6r0wlI2WgX-fLmDAMyGUZWBT4_swsCF3H-L45tb_46MLnIURQMtjek0b7nFlKv-FubPKKVN6pzzdzuISswZORYx7ubG0Faw_ftYplpBWoQPUjmCQIPqhiU93vdPiuYuXZPbjjkv2ggeKQayflm6TPyULvt1PPoGAllJ0ABQjpyOcxn804r-FdMqb65NdtKxh8gN8_bnoq2Q7s93W6DwDtLqzBjFD0O8" />
+                    <div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">3
+                        Days</div>
+                </div>
+                <div class="px-2">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Goa Shores</h3>
+                    <div class="flex items-center gap-2 text-slate-500 mb-4 text-sm">
+                        <span class="material-symbols-outlined text-sm">calendar_month</span>
+                        <span>3 Days / 2 Nights</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-6">
+                        <p class="text-3xl font-black text-primary">$250<span
+                                class="text-xs text-slate-400 font-normal"> /
+                                person</span></p>
+                        <a href="northeast.html">
+                            <button class="text-primary font-bold flex items-center gap-2 group">
+                                <span class="material-symbols-outlined 
+                                                 transition-all duration-300 
+                                                 group-hover:translate-x-2 
+                                                 group-hover:rotate-[-45deg]">
+                                    arrow_forward
+                                </span>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Moments Section -->
+    <section class="py-24 px-6 bg-white" id="moments">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Unforgettable Moments</h2>
+            <p class="text-slate-500">Shared memories from our global community of adventurers.</p>
+        </div>
+        <div class="relative w-full overflow-hidden ">
+            <div id="slider" class="flex gap-6 cursor-pointer">
+                <div class="min-w-[80%] sm:min-w-[45%] md:min-w-[30%] rounded-2xl overflow-hidden group">
+                    <img alt="" loading="eager"
+                        class="w-full h-auto rounded-2xl  transition-all duration-500"
+                        data-alt="Happy traveler looking at mountains"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaITB4IQjFEksS73C2TkaSELk6EPzv30pqqOEf9XDJ3Y2RJQIATisQR1GUdEBpnA7F7wUa3HPXjFquIOdL2tAZPseHeu3vs1n-55Zrnd3CeY5kCySC6-9wjqvUYzapM0_cN3f45ULiHHmugDbcWnCC_jkw-Ve1Jaylk5yWZMVau4DSfIf8r4PeizCVtYI4hX_VgPERB2Z5VAR_FkIFZySEEcwAqYryJ6fUvV77MEjpO8D3u3Gd3weTuy-dwEyGGqaWNcQpq5BpmBY" />
+                </div>
+                <div class="min-w-[80%] sm:min-w-[45%] md:min-w-[30%] rounded-2xl overflow-hidden group">
+                    <img alt="" loading="eager"
+                        class="w-full h-auto rounded-2xl transition-all duration-500"
+                        data-alt="Friends cheering on a boat"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRR98fJTQRmJhfArANrueqa4q1GeRMpaGTEf1m3tVZtRNROv_5Lt79GUvrYZMfBXMww-18dxaobwAzov9pJ7Sh_Aq0mRW0vTdvtnvg4KltNt904ImPEtvafBJ5Wjqg1gy8DdMNsgWRe1EfBjdeEkMKfHxmY0Jzx-o9sbdHsuVA2Cli1Y2OYUuunTHrVQg2EPo4Q7QdTcq5opiYK0GA5klw9H-sjwlxKcJsPot8E3aLLFCJRAPADF5uuV3OEjWvP9hnkXx7NTnQdtY" />
+                </div>
+                <div class="min-w-[80%] sm:min-w-[45%] md:min-w-[30%] rounded-2xl overflow-hidden group">
+                    <img alt="" loading="eager"
+                        class="w-full h-auto rounded-2xl  transition-all duration-500"
+                        data-alt="Person sitting on a wooden dock"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ8JUR8ZuzdauQB9X30n5xoyTNn_4a5an6s9B6SJ0ymtTCCb6s143BQcetC6PhCEkfl1L0qAyLMiRIHZG_Lw9d8rjklIqyQARVAkinW4cTdd3DoyJZIk8JdtsatFJEFpz9X9LwT-jdv_cBqJxSaEptcvbHOsosPE2_A4118W82SJf4qcaJtzCVtdh0QAev_9y3NBLUW795Hh-GqF_xpotJsZeklonm2nzOWhoUzkSUbKKcI_T2Mzx0U5hmWvrl5Hrd874b1h63_sQ" />
+                </div>
+                <div class="min-w-[80%] sm:min-w-[45%] md:min-w-[30%] rounded-2xl overflow-hidden group">
+                    <img alt="" loading="eager"
+                        class="w-full h-auto rounded-2xl transition-all duration-500"
+                        data-alt="Cyclist in a Mediterranean village"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC92pBhJax1-Yfobv4fjHuOctN47bYRa8asfFUfmjaMgpqgt5wGnRpFhxgIJIV6N4eb9LTyXin226UOaapfVrvkLeDKL3GO0vDkgfynDnj3ZiJq9EJkPGzhk4cvhOLBPQPsm5I7nEsboLnO70qIUsnvar79FFAE0BvYJgCgjQ-8qkJ_BfCfw-y6N0lMBvzDVT7EkkrPzzMgB9TSEnjdZxI9xu1PbQgAliTMfDJHVP2NIgU5F1beLhe_FFq1f4KPUPTvzwftdF5fi_I" />
+                </div>
+                <div class="min-w-[80%] sm:min-w-[45%] md:min-w-[30%] rounded-2xl overflow-hidden group">
+                    <img alt="" loading="eager"
+                        class="w-full h-auto rounded-2xl transition-all duration-500"
+                        data-alt="Couple at sunset near lake"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoEum7nStPfK6KwD3xqB5jDSI95nxX3PIpw67v9_w63XV5r4wIZ2UUp9WF38xyImLgOy7uv5P7bqqwqVFNdOC61zGALr20w97DmwQjumyBgm19az6ch8w2OM8pSUdeDFlcp1izhnKbWa-FV3GSsGF2KNE0vxF4voD8yqvMvKhMNUUSVyOu9HxxSjtWCgFQsWPuXyxn8H2xzcQG5aOAr7Ji3MRYIXPhoWyeuIIBH0mqUi-8ey2WNApXQS3DOqUNBXAWGHlC9I-EIEE" />
+                </div>
+                <div class="min-w-[80%] sm:min-w-[45%] md:min-w-[30%] rounded-2xl overflow-hidden group">
+                    <img alt="" loading="eager"
+                        class="w-full h-auto rounded-2xl transition-all duration-500"
+                        data-alt="Explorer in a canyon"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCk8fsRtle5gbh0ghndQn-nVef06TbE_rp2hc6xDAcizF2G97ULCTjkLh16xPrOvP_k-mK5NMw8YoqtAIr14jaWC0mwlZaY9LTko9ibXP-O48xtPzubkxXfqJB0awtZuOr8Mm6S6UHuN6SPpoQaqF5gFQ-qakT595suotrt9JDvXJqmlCP4J_AifJIMrZ1OzgvileW8O8OJSoaFWdyIl_cphd4yAatRxwHBacAprbURXHSzgghWKmDcnBlFYG2A4akjqtvjh36aP8" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Map Section -->
+    <section class="py-24 px-6 bg-slate-50" id="map">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
+            <div class="lg:col-span-2">
+                <span class="text-primary font-bold text-sm tracking-widest uppercase mb-4 block">Our Reach</span>
+                <h2 class="text-4xl font-extrabold text-slate-900 mb-6 leading-tight">22 Signature Discovery Points</h2>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    We've curated 13 unique experiences across India—from the rugged peaks of Leh to the backwaters of
+                    Kerala—and 9 exceptional points in neighboring wonders including Nepal, Bhutan, and Sri Lanka.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 glass-card rounded-2xl">
+                        <div
+                            class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                            13</div>
+                        <span class="font-semibold text-slate-800">Points across India</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 glass-card rounded-2xl">
+                        <div
+                            class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                            9</div>
+                        <span class="font-semibold text-slate-800">Neighboring Treasures</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-3">
+                <div class="relative aspect-square glass-card rounded-[2.5rem] p-8 shadow-inner overflow-hidden">
+                    <div class="absolute inset-0 opacity-10"
+                        style="background-image: radial-gradient(circle at 1px 1px, #16169c 1px, transparent 0); background-size: 40px 40px;">
+                    </div>
+                    <!-- Stylized Map Placeholder Visual -->
+                    <div class="relative w-full h-full flex items-center justify-center">
 
+                        <!-- Natural Map -->
+                        <img class="w-full h-auto"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1JgOacWo17FzgvuoRJAYxrza4XBMChrNl1LQpoWFb2_fcUQPTGY0tFfwpp4Puq6eVf-z5u_EP-C2HcukQGrt4O1JL2cxcMtIoepUosRfOpLkW7ypcbQ83Z7O6ykhl1Bmfib8nQNRD9Vs9vh9KuL3eBlyJymzG01sTwjCK_MenfcVBwwY8RnLgFpFE1k7TK1GaGujv2REJn3t_PhaNIRUsD8Ccj1b1FMHe_eguJaPMyNV-M8AvCnzft_LQJE33UbuhNA-F540RXvg" />
+
+                    </div>
+                    <!-- Marker Samples (3D pulsating dots) -->
+                    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse">
+                        <div class="size-4 bg-primary rounded-full border-4 border-white shadow-lg"></div>
+                        <div
+                            class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white px-2 py-1 rounded shadow text-[10px] font-bold">
+                            LEH</div>
+                    </div>
+                    <div class="absolute bottom-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse"
+                        style="animation-delay: 0.5s">
+                        <div class="size-4 bg-primary rounded-full border-4 border-white shadow-lg"></div>
+                        <div
+                            class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-white px-2 py-1 rounded shadow text-[10px] font-bold">
+                            KERALA</div>
+                    </div>
+                    <div class="absolute top-1/3 left-1/3 animate-pulse" style="animation-delay: 1s">
+                        <div class="size-4 bg-primary rounded-full border-4 border-white shadow-lg"></div>
+                        <div
+                            class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white px-2 py-1 rounded shadow text-[10px] font-bold">
+                            RAJASTHAN</div>
+                    </div>
+                    <div class="absolute top-1/4 right-1/4 animate-pulse" style="animation-delay: 0.3s">
+                        <div class="size-4 bg-primary rounded-full border-4 border-white shadow-lg"></div>
+                        <div
+                            class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white px-2 py-1 rounded shadow text-[10px] font-bold">
+                            BHUTAN</div>
+                    </div>
+                    <div class="absolute top-2/4 right-[80px] animate-pulse" style="animation-delay: 0.3s">
+                        <div class="size-4 bg-primary rounded-full border-4 border-white shadow-lg"></div>
+                        <div
+                            class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white px-2 py-1 rounded shadow text-[10px] font-bold">
+                            MAYANMAR</div>
+                    </div>
+                    <!-- More markers implied visually -->
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    <!-- FAQ Accordion -->
+    <section class="py-24 px-6 bg-white" id="faq">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl font-extrabold text-slate-900 mb-12 text-center">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">How do I book a customized tour?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                    <div class="px-6 pb-5 hidden">
+                        <p class="text-slate-600 text-sm leading-relaxed">Simply click on 'Contact Us' or choose a
+                            destination to start customizing your trip with our luxury consultants.</p>
+                    </div>
+                </div>
+                <!-- FAQ 2-10 (Simplified list for structure) -->
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">Is travel insurance included in the package?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                </div>
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">What safety protocols are followed?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                </div>
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">What is the cancellation policy?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                </div>
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">Can I book for a large group?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                </div>
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">Are the hotels 5-star rated?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                </div>
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">How do I get my visa processed?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                </div>
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">Is 24/7 on-ground support available?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                </div>
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">Can I pay in installments?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                </div>
+                <div class="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button
+                        class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold text-slate-800">Do you offer honeymoon special services?</span>
+                        <span class="material-symbols-outlined text-primary">add</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer CTA Section -->
+    <footer class="py-12 px-6">
+        <div
+            class="max-w-7xl mx-auto bg-primary2 rounded-[3rem] p-8 md:p-20 relative overflow-hidden text-center text-white">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent)]">
+            </div>
+            <div class="relative z-10">
+                <h2 class="text-4xl md:text-6xl font-black mb-6 tracking-tight">Ready to Start Your Journey?</h2>
+                <p class="text-xl text-white/80 mb-12 max-w-xl mx-auto">Connect with our luxury travel experts and plan
+                    the escape of a lifetime.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="contact.html">
+                        <button
+                            class="bg-white text-primary px-10 py-4 rounded-xl font-bold text-lg hover:bg-slate-100 transition-all">
+                            Contact Us
+                        </button>
+                    </a>
+                    <a href="/files/brochure.pdf" download
+                        class="border border-white/30 px-10 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-all inline-block text-center">
+                        Download Brochure
+                    </a>
+                </div>
+            </div>
+            <div
+                class="relative z-10 mt-20 pt-10 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="font-800 tracking-tight">TOURIDO</span>
+                </div>
+                <div class="flex gap-8 text-sm text-white/60">
+                    <a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+                    <a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+                    <a class="hover:text-white transition-colors" href="#">Sitemap</a>
+                </div>
+                <div class="flex gap-4">
+                    <a class="size-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+                        href="#">
+                        <svg class="size-5" fill="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a class="size-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+                        href="#">
+                        <svg class="size-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M22 12a10 10 0 1 0-11.5 9.95v-7.05H7.5V12h3V9.8c0-3 1.79-4.66 4.52-4.66 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.92-1.95 1.86V12h3.32l-.53 2.9h-2.79v7.05A10 10 0 0 0 22 12z" />
+                        </svg>
+                    </a>
+                    <a class="size-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+                        href="#">
+                        <svg class="size-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C15.7 5 12 5 12 5h0s-3.7 0-6.9.1c-.4.1-1.3.1-2.1.9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.6C2 14.4 2.2 16 2.2 16s.2 1.4.8 2c.8.8 1.9.8 2.4.9 1.7.2 6.6.1 6.6.1s3.7 0 6.9-.1c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.6C22 9.6 21.8 8 21.8 8zM9.8 14.6V9.4l5.2 2.6-5.2 2.6z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-slate-400 text-xs">
+            © 2024 Tourido Luxury Travel. All Rights Reserved.
+        </div>
+    </footer>
     <script src="./js/main.js"></script>
+    <script src="./js/slider.js"></script>
 </body>
 
 </html>

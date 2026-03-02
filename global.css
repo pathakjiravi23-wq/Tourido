@@ -112,10 +112,64 @@ body {
 #mobileMenu {
     z-index: 40;
 }
-section {
+.section {
     scroll-margin-top: 100px;
     /* adjust based on navbar height */
 }
 html {
     scroll-behavior: smooth;
+}
+
+
+
+#slider {
+    display: flex;
+    gap: 1.5rem;
+    /* 24px */
+    overflow-x: hidden;
+    /* Hide scrollbar but allow JS scrolling */
+    cursor: grab;
+    user-select: none;
+    /* Prevents text/image selection while dragging */
+    -webkit-user-drag: none;
+}
+
+#slider:active {
+    cursor: grabbing;
+}
+
+#slider img {
+    pointer-events: none;
+    /* Prevents browser from trying to "drag" the image file */
+}
+/* Prevent layout shifts and flickering during animations */
+.perspective-card {
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    will-change: transform;
+}
+
+#dest-slider img {
+    /* Prevents the image from "shaking" slightly on scale */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* Ensure the scroll snap is strictly enforced */
+#dest-slider {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
 }
