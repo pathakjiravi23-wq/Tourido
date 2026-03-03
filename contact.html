@@ -48,7 +48,7 @@
             -webkit-backdrop-filter: blur(12px);
         }
     </style>
-        <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="global.css">
 </head>
 
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
@@ -277,41 +277,143 @@
         </div>
     </footer>
 
+    <!-- Form Status Modal -->
+    <div id="form-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50">
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 w-80 text-center shadow-2xl relative">
+
+            <!-- Loading State -->
+            <div id="loading-state">
+                <div
+                    class="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-6">
+                </div>
+                <p class="font-semibold text-lg">Submitting...</p>
+                <p class="text-sm text-slate-500 mt-2">Please wait while we process your request</p>
+            </div>
+
+            <!-- Success State -->
+            <div id="success-state" class="hidden">
+                <div class="success-circle mx-auto mb-6">
+                    <svg viewBox="0 0 52 52" class="checkmark">
+                        <circle cx="26" cy="26" r="25" fill="none" />
+                        <path fill="none" d="M14 27l7 7 16-16" />
+                    </svg>
+                </div>
+                <p class="font-semibold text-lg mb-6">Submitted Successfully</p>
+
+                <button id="done-btn"
+                    class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:opacity-90 transition">
+                    Done
+                </button>
+            </div>
 
 
-    <script id="form-script">
-        const form = document.getElementById("contact-form");
+            <!-- Error State -->
+            <div id="error-state" class="hidden">
+                <p class="text-red-500 font-semibold text-lg mb-2">Submission Failed</p>
+                <p id="error-message" class="text-sm text-slate-500 mb-6"></p>
 
-        form.addEventListener("submit", async (e) => {
-            e.preventDefault();
+                <button id="ok-btn"
+                    class="bg-red-500 text-white px-6 py-2 rounded-lg font-semibold hover:opacity-90 transition">
+                    OK
+                </button>
+            </div>
 
-            const data = {
-                name: form.name.value,
-                email: form.email.value,
-                phone: form.phone.value,
-                subject: form.subject.value,
-                message: form.message.value
-            };
+        </div>
+    </div>
 
-            try {
-                const res = await fetch("https://script.google.com/macros/s/AKfycbwnCfqVI35TUYuwA730_1EIPWRy4nE0yiFVMwvEM7sozHOURTCiScY-pst4KXwrVlU_vA/exec", {
+ <script id="form-script">
+    const form = document.getElementById("contact-form");
+    const modal = document.getElementById("form-modal");
+    const loadingState = document.getElementById("loading-state");
+    const successState = document.getElementById("success-state");
+    const errorState = document.getElementById("error-state");
+    const errorMessage = document.getElementById("error-message");
+    const doneBtn = document.getElementById("done-btn");
+    const okBtn = document.getElementById("ok-btn");
+    const submitBtn = form.querySelector("button[type='submit']");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        // Disable button to prevent double submit
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+
+        // Show modal
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        loadingState.classList.remove("hidden");
+        successState.classList.add("hidden");
+        errorState.classList.add("hidden");
+
+        const data = {
+            name: form.name.value.trim(),
+            email: form.email.value.trim(),
+            phone: form.phone.value.trim(),
+            subject: form.subject.value,
+            message: form.message.value.trim()
+        };
+
+        if (!data.name || !data.email || !data.message) {
+            showError("Please fill all required fields.");
+            return;
+        }
+
+        try {
+            const formData = new URLSearchParams();
+            formData.append("name", data.name);
+            formData.append("email", data.email);
+            formData.append("phone", data.phone);
+            formData.append("subject", data.subject);
+            formData.append("message", data.message);
+
+            await fetch(
+                "https://script.google.com/macros/s/AKfycbwnCfqVI35TUYuwA730_1EIPWRy4nE0yiFVMwvEM7sozHOURTCiScY-pst4KXwrVlU_vA/exec",
+                {
                     method: "POST",
-                    mode: "no-cors",
-                    body: JSON.stringify(data)
-                });
+                    body: formData,
+                    redirect: "follow"
+                }
+            );
 
-                const result = await res.text();
-                console.log(result);
+            // If fetch completes, treat as success
+            showSuccess();
+            form.reset();
 
-                alert("Submitted successfully");
-                form.reset();
+        } catch (error) {
+            console.error(error);
+            showError("Submission failed. Please try again.");
+        }
+    });
 
-            } catch (err) {
-                console.error(err);
-                alert("Error submitting form");
-            }
-        });
-    </script>
+    function showSuccess() {
+        loadingState.classList.add("hidden");
+        successState.classList.remove("hidden");
+    }
+
+    function showError(message) {
+        loadingState.classList.add("hidden");
+        errorState.classList.remove("hidden");
+        errorMessage.textContent = message;
+    }
+
+    doneBtn.addEventListener("click", closeModal);
+    okBtn.addEventListener("click", closeModal);
+
+    function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+
+        successState.classList.add("hidden");
+        errorState.classList.add("hidden");
+        loadingState.classList.remove("hidden");
+
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+    }
+</script>
 </body>
 
 </html>
